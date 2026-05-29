@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter 9 · Claude in Chrome — Cowork 教學</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+<div class="site">
+
+<aside class="sidebar">
+  <a class="sidebar-brand" href="index.html">
+    Cowork 教學
+    <small>給人資同事的 6 小時旅程</small>
+  </a>
+
+  <div class="sidebar-section">
+    <div class="sidebar-heading">開始</div>
+    <a class="sidebar-link" href="index.html">首頁</a>
+    <a class="sidebar-link" href="序章.html">序章：終點預覽</a>
+  </div>
+
+  <div class="sidebar-section">
+    <div class="sidebar-heading">基本功 · Chapter</div>
+    <a class="sidebar-link" href="A01-claude-是什麼.html"><span class="num">1</span>Claude 是什麼</a>
+    <a class="sidebar-link" href="A02-安裝設定.html"><span class="num">2</span>安裝設定</a>
+    <a class="sidebar-link" href="A03-prompt-基本功.html"><span class="num">3</span>Prompt 基本功</a>
+    <a class="sidebar-link" href="A04-上下文與檔案.html"><span class="num">4</span>上下文與檔案</a>
+    <a class="sidebar-link" href="A05-claude-md.html"><span class="num">5</span>CLAUDE.md</a>
+    <a class="sidebar-link" href="A06-skills.html"><span class="num">6</span>Skills</a>
+    <a class="sidebar-link" href="A07-connector.html"><span class="num">7</span>Connector</a>
+    <a class="sidebar-link" href="A08-json-設定檔.html"><span class="num">8</span>JSON 設定檔</a>
+    <a class="sidebar-link active" href="A09-claude-in-chrome.html"><span class="num">9</span>Claude in Chrome</a>
+    <a class="sidebar-link" href="A10-隱私與不可逆.html"><span class="num">10</span>隱私與不可逆</a>
+    <a class="sidebar-link" href="A11-artifacts.html"><span class="num">11</span>Artifacts</a>
+    <a class="sidebar-link" href="A12-排程.html"><span class="num">12</span>排程</a>
+    <a class="sidebar-link" href="A13-驗證程式.html"><span class="num">13</span>怎麼驗證 Claude 做的事</a>
+  </div>
+
+  <div class="sidebar-section">
+    <div class="sidebar-heading">進階補充</div>
+    <a class="sidebar-link" href="subagent.html">Sub-agent</a>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-heading">回家作業</div>
+    <a class="sidebar-link" href="homework-出缺勤練習.html">出缺勤紀錄練習</a>
+  </div>
+</aside>
+
+<main class="main">
+
+<h1>
+  <span class="chapter-label">Chapter 9 · 基本功</span>
+  Claude in Chrome — 讓 Claude 幫你操作瀏覽器
+</h1>
+
+<p style="color:#7F8C8D;">⏱ 預估 7 分鐘讀完，加上小練習共 15 分鐘</p>
+
+<div class="box box-concept">
+  <div class="box-title">💡 一句話講完</div>
+  <p>Claude in Chrome 讓 Claude<strong>直接控制你電腦的 Chrome 瀏覽器</strong> — 打開網頁、點按鈕、抓內容、滾動。適合需要登入個人帳號（Discord、Gmail、公司內網）才能拿到的資料。</p>
+</div>
+
+<h2>什麼時候需要 Claude in Chrome？</h2>
+
+<p>Claude 已經會「上網查資料」（一般網頁搜尋）。為什麼還需要 Chrome 控制？</p>
+
+<table>
+  <tr>
+    <th>場景</th>
+    <th>一般網頁搜尋 OK 嗎？</th>
+    <th>需要 Claude in Chrome？</th>
+  </tr>
+  <tr>
+    <td>查維基百科</td>
+    <td>✅</td>
+    <td>不需要</td>
+  </tr>
+  <tr>
+    <td>抓 Discord 私人 server 訊息</td>
+    <td>❌（要登入）</td>
+    <td>✅</td>
+  </tr>
+  <tr>
+    <td>抓 Gmail 收件匣</td>
+    <td>❌</td>
+    <td>✅</td>
+  </tr>
+  <tr>
+    <td>查公司 Notion 內部文件</td>
+    <td>❌</td>
+    <td>✅</td>
+  </tr>
+  <tr>
+    <td>抓有 JS 動態載入的網站</td>
+    <td>❌（看不到 JS 後出現的內容）</td>
+    <td>✅</td>
+  </tr>
+</table>
+
+<p>核心差別：<strong>Claude in Chrome 用的是「你登入好的瀏覽器」</strong>。你在 Chrome 看得到什麼，它就看得到什麼。</p>
+
+<h2>為什麼用 Chrome，不用 Discord MCP？</h2>
+
+<p>Discord 其實有官方 API（MCP 也支援），<strong>但要從公司 admin 申請</strong>，而且只能抓「公開頻道」或加裝 bot 的頻道。</p>
+
+<p>你公司的「出勤」頻道是私人 server 的私人頻道。最簡單的做法：<strong>用 Claude in Chrome 直接從你登入好的 Discord 網頁版抓</strong>。免申請、免裝 bot。</p>
+
+<h2>Claude in Chrome 能做什麼動作</h2>
+
+<ul>
+  <li><strong>navigate</strong>：打開某個網址</li>
+  <li><strong>click / type</strong>：點按鈕、打字（例如登入帳號）</li>
+  <li><strong>scroll</strong>：往上/往下捲</li>
+  <li><strong>get_page_text</strong>：抓整個頁面的文字</li>
+  <li><strong>javascript_tool</strong>：執行 JavaScript 抓特定元素（進階）</li>
+  <li><strong>read_console / read_network</strong>：debug 用</li>
+</ul>
+
+<p>你不用記指令。<strong>說「請打開 Discord 抓出勤頻道」Claude 就會自己安排這些動作</strong>。</p>
+
+<h2>怎麼啟用？</h2>
+
+<ol>
+  <li>Chrome 需要先裝 Claude 擴充功能（Cowork 模式會自動引導你裝）</li>
+  <li>第一次用 Claude 控制 Chrome 時，瀏覽器會跳「Claude 想連到這個分頁」對話框 — 按允許</li>
+  <li>之後 Claude 就能跟 Chrome 對話</li>
+</ol>
+
+<p>你的 Chrome 還是你的 — Claude 只是用一個權限受控的方式「操作」它，不是「霸佔」它。你照樣可以同時開分頁做自己的事。</p>
+
+<div class="box box-warning">
+  <div class="box-title">⚠️ 重要安全提醒</div>
+  <p>Claude 控制 Chrome 的能力等同你本人 — 它能看你的 Gmail、發訊息、按按鈕、買東西。</p>
+  <ul>
+    <li>只讓它操作<strong>你信任的網站</strong>（公司內網、自己的 Discord）</li>
+    <li>遇到要付錢、要送出敏感訊息的動作，<strong>叫它先列計畫，你點頭再做</strong>（Chapter 10 會講）</li>
+    <li>不需要它操作 Chrome 時，<strong>關掉</strong>那個對話的 Chrome 連線</li>
+  </ul>
+</div>
+
+<hr>
+
+<div class="box box-exercise">
+  <div class="box-title">🛠 小練習：請 Claude 抓今日 Google Doodle 圖片資訊</div>
+  <p>用一個低風險、好玩的任務體驗 Claude in Chrome：抓 Google 鄧紫棋 圖片。</p>
+
+  <h4>步驟</h4>
+  <ol>
+    <li>確認 Chrome 已開啟，且 Claude 擴充功能已連線（左下角會顯示已連線狀態）</li>
+    <li>對話框貼這段：</li>
+  </ol>
+
+  <div class="prompt">
+    <p>請用 Claude in Chrome 做這件事：</p>
+    <p>1. 打開 google 圖片<br>
+    2. 搜尋鄧紫棋<br>
+    3. 說一下第一張圖片是什麼時候拍的有什麼故事嗎</p>
+    <p>如果沒有就老實說沒有。</p>
+  </div>
+
+  <h4>預期會看到</h4>
+  <ul>
+    <li>Claude 會請求 Chrome 連線（如果還沒授權）</li>
+    <li>它會自動打開 google.com 分頁</li>
+    <li>它會嘗試找 Doodle 圖片元素</li>
+    <li>它會把抓到的資訊（圖片描述、紀念主題、連結）回報給你</li>
+  </ul>
+
+  <h4>觀察重點</h4>
+  <ul>
+    <li>感受 Claude 真的「進到你的 Chrome」操作 — 你會看到分頁自動打開</li>
+    <li>注意它先 navigate → 再 read_page → 再做摘要的順序</li>
+    <li>如果失敗（沒授權 / Chrome 沒開 / Doodle 結構變了），它會告訴你卡在哪</li>
+  </ul>
+</div>
+
+<div class="box box-check">
+  <div class="box-title">✅ 走完 Chapter 9 你要能...</div>
+  <ul>
+    <li>說出 Claude in Chrome 跟一般網頁搜尋的差別（用你的登入狀態）</li>
+    <li>知道什麼場景該用 Chrome 控制（私人 server、Gmail、登入後的內容）</li>
+    <li>知道為什麼 attendance skill 用 Chrome 而不是 Discord MCP</li>
+    <li>記得 Chrome 控制 = Claude 的能力等同你本人，敏感動作要先看計畫</li>
+  </ul>
+</div>
+
+<div class="page-nav">
+  <a href="A08-json-設定檔.html">
+    <span class="label">← 上一章</span>
+    <span class="title">Chapter 8 · JSON 設定檔</span>
+  </a>
+  <a href="A10-隱私與不可逆.html" class="next">
+    <span class="label">下一章 →</span>
+    <span class="title">Chapter 10 · 隱私與不可逆</span>
+  </a>
+</div>
+
+</main>
+</div>
+</body>
+</html>

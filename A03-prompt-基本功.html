@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter 3 · Prompt 基本功 — Cowork 教學</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+<div class="site">
+
+<aside class="sidebar">
+  <a class="sidebar-brand" href="index.html">
+    Cowork 教學
+    <small>給人資同事的 6 小時旅程</small>
+  </a>
+
+  <div class="sidebar-section">
+    <div class="sidebar-heading">開始</div>
+    <a class="sidebar-link" href="index.html">首頁</a>
+    <a class="sidebar-link" href="序章.html">序章：終點預覽</a>
+  </div>
+
+  <div class="sidebar-section">
+    <div class="sidebar-heading">基本功 · Chapter</div>
+    <a class="sidebar-link" href="A01-claude-是什麼.html"><span class="num">1</span>Claude 是什麼</a>
+    <a class="sidebar-link" href="A02-安裝設定.html"><span class="num">2</span>安裝設定</a>
+    <a class="sidebar-link active" href="A03-prompt-基本功.html"><span class="num">3</span>Prompt 基本功</a>
+    <a class="sidebar-link" href="A04-上下文與檔案.html"><span class="num">4</span>上下文與檔案</a>
+    <a class="sidebar-link" href="A05-claude-md.html"><span class="num">5</span>CLAUDE.md</a>
+    <a class="sidebar-link" href="A06-skills.html"><span class="num">6</span>Skills</a>
+    <a class="sidebar-link" href="A07-connector.html"><span class="num">7</span>Connector</a>
+    <a class="sidebar-link" href="A08-json-設定檔.html"><span class="num">8</span>JSON 設定檔</a>
+    <a class="sidebar-link" href="A09-claude-in-chrome.html"><span class="num">9</span>Claude in Chrome</a>
+    <a class="sidebar-link" href="A10-隱私與不可逆.html"><span class="num">10</span>隱私與不可逆</a>
+    <a class="sidebar-link" href="A11-artifacts.html"><span class="num">11</span>Artifacts</a>
+    <a class="sidebar-link" href="A12-排程.html"><span class="num">12</span>排程</a>
+    <a class="sidebar-link" href="A13-驗證程式.html"><span class="num">13</span>怎麼驗證 Claude 做的事</a>
+  </div>
+
+  <div class="sidebar-section">
+    <div class="sidebar-heading">進階補充</div>
+    <a class="sidebar-link" href="subagent.html">Sub-agent</a>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-heading">回家作業</div>
+    <a class="sidebar-link" href="homework-出缺勤練習.html">出缺勤紀錄練習</a>
+  </div>
+</aside>
+
+<main class="main">
+
+<h1>
+  <span class="chapter-label">Chapter 3 · 基本功</span>
+  Prompt 基本功 — 怎麼跟 Claude 講話
+</h1>
+
+<p style="color:#7F8C8D;">⏱ 預估 7 分鐘讀完，加上小練習共 15 分鐘</p>
+
+<div class="box box-concept">
+  <div class="box-title">💡 一句話講完</div>
+  <p>Prompt 寫越具體，Claude 回得越準。四個關鍵：<strong>我是誰、要做什麼、要避免什麼、有沒有範例</strong>。</p>
+</div>
+
+<h2>為什麼「具體」這麼重要</h2>
+
+<p>同樣是叫 Claude 寫一封信，這兩個 prompt 結果天差地遠：</p>
+
+<table>
+  <tr>
+    <th style="width:50%;">壞 prompt</th>
+    <th style="width:50%;">好 prompt</th>
+  </tr>
+  <tr>
+    <td>幫我寫信。</td>
+    <td>我是公司 HR，要寫一封信給供應商，跟他們道歉本月款項會延後 7 天匯。台灣商務口吻，不超過 200 字，不要太苦情，附上預計付款日期。</td>
+  </tr>
+  <tr>
+    <td>Claude 會回一個泛用 hello/sincerely 模板，你還要改半天</td>
+    <td>Claude 直接給你能寄出去的成品</td>
+  </tr>
+</table>
+
+<p>原因：第一個 prompt 沒告訴 Claude 你是誰、信的對象、語氣、長度、目的。它只能用最安全的「萬用模板」回你。第二個 prompt 提供了 5 個關鍵資訊。</p>
+
+<h2>Prompt 的四個元素</h2>
+
+<table>
+  <tr>
+    <th>元素</th>
+    <th>意思</th>
+    <th>例子</th>
+  </tr>
+  <tr>
+    <td><strong>角色 / 脈絡</strong></td>
+    <td>你是誰、為什麼做這件事</td>
+    <td>「我是新進 HR」、「我們公司是 30 人的軟體新創」</td>
+  </tr>
+  <tr>
+    <td><strong>要求</strong></td>
+    <td>要做什麼</td>
+    <td>「寫一封通知信」、「整理成 Excel」</td>
+  </tr>
+  <tr>
+    <td><strong>限制</strong></td>
+    <td>長度、語氣、不要做什麼</td>
+    <td>「200 字內」、「不要太正式」、「不要用 emoji」</td>
+  </tr>
+  <tr>
+    <td><strong>範例（選用）</strong></td>
+    <td>給一個你想要的樣子</td>
+    <td>「類似這個格式：日期、姓名、事由、聯絡人」</td>
+  </tr>
+</table>
+
+<p>不是每個 prompt 都要四個都寫齊。簡單任務（「翻譯這段成英文」）一個元素就夠。但工作上的複雜需求最好四個都列。</p>
+
+<h2>實戰：三個常見場景對照</h2>
+
+<h3>場景 1：請 Claude 摘要一份文件</h3>
+<table>
+  <tr>
+    <th>壞</th>
+    <th>好</th>
+  </tr>
+  <tr>
+    <td>幫我看這份。</td>
+    <td>我等等要面試這個人。請看完履歷，列出 3 個我該追問的重點問題，每題不超過 20 字。</td>
+  </tr>
+</table>
+
+<h3>場景 2：請 Claude 整理資料</h3>
+<table>
+  <tr>
+    <th>壞</th>
+    <th>好</th>
+  </tr>
+  <tr>
+    <td>整理一下這些員工資料。</td>
+    <td>把以下員工資料整理成 Excel，欄位：姓名、部門、入職日期、年資。年資自動算到今天為止（精確到月）。按入職日期由舊到新排序。</td>
+  </tr>
+</table>
+
+<h3>場景 3：請 Claude 寫程式 / 自動化</h3>
+<table>
+  <tr>
+    <th>壞</th>
+    <th>好</th>
+  </tr>
+  <tr>
+    <td>寫個程式算工時。</td>
+    <td>我要算一段時間範圍內的工時。上班時間 09:00-18:00，午休 12:30-13:30 不算。如果輸入「14:00 到 17:30」應該回 3.5 小時。請寫一支 Python，函數叫 work_hours(start, end)。</td>
+  </tr>
+</table>
+
+<h2>Prompt 寫不順怎麼辦？</h2>
+
+<ul>
+  <li><strong>追加說明</strong>：「請改成更口語一點」、「縮短到一半」、「再寫一個版本但語氣更輕鬆」</li>
+  <li><strong>給範例對照</strong>：「不是這種風格，比較像 [貼一段你喜歡的範本]」</li>
+  <li><strong>不用重開對話</strong>：Claude 記得你前面講過的，繼續對話就好</li>
+</ul>
+
+<div class="box box-warning">
+  <div class="box-title">⚠️ 一個常見誤會</div>
+  <p>很多人以為「prompt 要寫得像程式指令一樣，照固定格式」。<strong>不用</strong>。用你跟同事講話的方式講就好。Claude 看得懂中文口語、看得懂你貼一大段需求、也看得懂你列點。<strong>具體</strong>比<strong>格式</strong>重要。</p>
+</div>
+
+<hr>
+
+<div class="box box-exercise">
+  <div class="box-title">🛠 小練習：壞 prompt → 好 prompt 對照</div>
+  <p>同一個任務，用兩種 prompt 寫，親自感受結果差別。任務：<strong>請 Claude 幫你寫一篇「6 月壽星生日會邀請信」。</strong></p>
+
+  <h4>第一輪：用最爛的 prompt</h4>
+
+  <div class="prompt">
+    <p>幫我寫生日會邀請信。</p>
+  </div>
+
+  <p>看 Claude 回什麼。應該會收到一個很泛用的模板，看起來像範文書上抄的。</p>
+
+  <h4>第二輪：補上四個元素</h4>
+
+  <div class="prompt">
+    <p>我是公司 HR，要邀請全公司 30 位同事下週五（6/12）下午 3 點到大會議室參加「6 月壽星生日會」。<br>
+    有蛋糕和飲料，不用穿正式服裝。<br>
+    請寫一封邀請信，語氣輕鬆親切、150 字內、不要用太多 emoji（最多 2 個）。<br>
+    結尾要請大家在當天前回我確認出席。</p>
+  </div>
+
+  <h4>比對</h4>
+  <ul>
+    <li>第一輪那封你會直接寄出去嗎？</li>
+    <li>第二輪那封需要改幾個字？</li>
+    <li>差別在 prompt 多花了 30 秒、省下你後面改信 5 分鐘。划算嗎？</li>
+  </ul>
+</div>
+
+<div class="box box-check">
+  <div class="box-title">✅ 走完 Chapter 3 你要能...</div>
+  <ul>
+    <li>說出 prompt 的四個元素：角色 / 要求 / 限制 / 範例</li>
+    <li>看到 Claude 回答太泛用，你知道是 prompt 不夠具體，能補充再問</li>
+    <li>知道對話可以一直追加修改，不用一直開新對話</li>
+    <li>不再覺得「跟 AI 講話要照固定格式」 — 用講話的方式就好</li>
+  </ul>
+</div>
+
+<div class="page-nav">
+  <a href="A02-安裝設定.html">
+    <span class="label">← 上一章</span>
+    <span class="title">Chapter 2 · 安裝設定</span>
+  </a>
+  <a href="A04-上下文與檔案.html" class="next">
+    <span class="label">下一章 →</span>
+    <span class="title">Chapter 4 · 上下文與檔案</span>
+  </a>
+</div>
+
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>進階補充 · Sub-agent — Cowork 教學</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+<div class="site">
+
+<aside class="sidebar">
+  <a class="sidebar-brand" href="index.html">
+    Cowork 教學
+    <small>給人資同事的 6 小時旅程</small>
+  </a>
+
+  <div class="sidebar-section">
+    <div class="sidebar-heading">開始</div>
+    <a class="sidebar-link" href="index.html">首頁</a>
+    <a class="sidebar-link" href="序章.html">序章：終點預覽</a>
+  </div>
+
+  <div class="sidebar-section">
+    <div class="sidebar-heading">基本功 · Chapter</div>
+    <a class="sidebar-link" href="A01-claude-是什麼.html"><span class="num">1</span>Claude 是什麼</a>
+    <a class="sidebar-link" href="A02-安裝設定.html"><span class="num">2</span>安裝設定</a>
+    <a class="sidebar-link" href="A03-prompt-基本功.html"><span class="num">3</span>Prompt 基本功</a>
+    <a class="sidebar-link" href="A04-上下文與檔案.html"><span class="num">4</span>上下文與檔案</a>
+    <a class="sidebar-link" href="A05-claude-md.html"><span class="num">5</span>CLAUDE.md</a>
+    <a class="sidebar-link" href="A06-skills.html"><span class="num">6</span>Skills</a>
+    <a class="sidebar-link" href="A07-connector.html"><span class="num">7</span>Connector</a>
+    <a class="sidebar-link" href="A08-json-設定檔.html"><span class="num">8</span>JSON 設定檔</a>
+    <a class="sidebar-link" href="A09-claude-in-chrome.html"><span class="num">9</span>Claude in Chrome</a>
+    <a class="sidebar-link" href="A10-隱私與不可逆.html"><span class="num">10</span>隱私與不可逆</a>
+    <a class="sidebar-link" href="A11-artifacts.html"><span class="num">11</span>Artifacts</a>
+    <a class="sidebar-link" href="A12-排程.html"><span class="num">12</span>排程</a>
+    <a class="sidebar-link" href="A13-驗證程式.html"><span class="num">13</span>怎麼驗證 Claude 做的事</a>
+  </div>
+
+  <div class="sidebar-section">
+    <div class="sidebar-heading">進階補充</div>
+    <a class="sidebar-link active" href="subagent.html">Sub-agent</a>
+  </div>
+
+  <div class="sidebar-section">
+    <div class="sidebar-heading">回家作業</div>
+    <a class="sidebar-link" href="homework-出缺勤練習.html">出缺勤紀錄練習</a>
+  </div>
+</aside>
+
+<main class="main">
+
+<h1>
+  <span class="chapter-label">進階補充</span>
+  Sub-agent — 派出「另一個 Claude」處理子任務
+</h1>
+
+<p style="color:#7F8C8D;">⏱ 預估 4 分鐘讀完。HR 日常不一定用得到，當「進階知道有這東西」就好。</p>
+
+<div class="box box-concept">
+  <div class="box-title">💡 一句話講完</div>
+  <p>Sub-agent =「<strong>主 Claude 派一個分身 Claude 去做特定子任務</strong>，做完回報結果」。好處：主對話的<strong>上下文不被吃掉</strong>，主 Claude 還能專心做大事。</p>
+</div>
+
+<h2>什麼場景會用 Sub-agent</h2>
+
+<table>
+  <tr>
+    <th>情境</th>
+    <th>不用 Sub-agent</th>
+    <th>用 Sub-agent</th>
+  </tr>
+  <tr>
+    <td>你要整理 30 個檔案，每個都要讀</td>
+    <td>主 Claude 一個一個讀，上下文很快爆掉</td>
+    <td>派 sub-agent 各別讀 + 摘要，主 Claude 只看 30 份摘要</td>
+  </tr>
+  <tr>
+    <td>同時要處理出勤 + 招募兩個獨立任務</td>
+    <td>順序做、主 Claude 來回切換</td>
+    <td>派兩個 sub-agent 同時跑</td>
+  </tr>
+  <tr>
+    <td>想找一個你不確定路徑的檔</td>
+    <td>主 Claude 跑遍資料夾，產出一堆 log</td>
+    <td>派 sub-agent 去找，主 Claude 只收到最後結果</td>
+  </tr>
+</table>
+
+<h2>怎麼用？</h2>
+
+<p>跟 Claude 講就好，它會自動判斷。直白的觸發句：</p>
+
+<div class="prompt">
+  <p>請<strong>派一個 sub-agent</strong> 去 <code>~/Desktop/人資/出勤/</code> 找出所有 2025 年的 xlsx 檔，<br>
+  整理成「年-月：檔案數」清單回報給我。<br>
+  我不需要看你找的過程，只看最終清單。</p>
+</div>
+
+<p>關鍵字：「<strong>派一個 sub-agent</strong>」、「<strong>背景處理</strong>」、「<strong>不用報告過程</strong>」。</p>
+
+<h2>Sub-agent vs 開新對話</h2>
+
+<table>
+  <tr>
+    <th></th>
+    <th>開新對話</th>
+    <th>Sub-agent</th>
+  </tr>
+  <tr>
+    <td>結束後</td>
+    <td>結果留在新對話，主對話不知道</td>
+    <td>結果<strong>回到主對話</strong>，主 Claude 看得到</td>
+  </tr>
+  <tr>
+    <td>主對話的上下文</td>
+    <td>跟新對話完全分開</td>
+    <td>不會被子任務的細節吃掉，主任務不打斷</td>
+  </tr>
+  <tr>
+    <td>你的角色</td>
+    <td>你要在兩個對話之間切換</td>
+    <td>你只跟主 Claude 對話</td>
+  </tr>
+</table>
+
+<p>口語版：<strong>開新對話 = 你開兩個視窗自己切；Sub-agent = 你不切，Claude 自己派人去做。</strong></p>
+
+<h2>HR 不太常用，但有一個場景很有用</h2>
+
+<p><strong>大量搜尋 / 篩選 / 摘要：</strong>「我要找近兩年所有同事『遲到』相關的 Discord 訊息，做趨勢分析。」</p>
+
+<p>正常做法主 Claude 會抓很多訊息塞上下文，沒看完就爆。</p>
+
+<p>Sub-agent 做法：派一個 sub-agent 撈 + 篩 + 摘要，主 Claude 只收到「整理好的趨勢報告」，跟你繼續討論。</p>
+
+<div class="box box-warning">
+  <div class="box-title">⚠️ Sub-agent 不知道你的 CLAUDE.md（除非寫明）</div>
+  <p>Sub-agent 是「乾淨的 Claude」 — 它<strong>沒有你的對話歷史</strong>，可能也不會自動讀你的 CLAUDE.md。</p>
+  <p>如果子任務需要套你的偏好（例：員工真名用代號），<strong>派 sub-agent 時要明講</strong>：「派 sub-agent 處理 X，提醒它：員工真名用代號、不要顯示真實資料」。</p>
+</div>
+
+<div class="box box-check">
+  <div class="box-title">✅ 看完這頁你要能...</div>
+  <ul>
+    <li>說出 Sub-agent = 主 Claude 派分身處理子任務、結果回報</li>
+    <li>知道它跟「開新對話」差別（結果會不會回到主對話）</li>
+    <li>知道 HR 大量資料搜尋 / 摘要場景可以用</li>
+    <li>記得 Sub-agent 不會自動讀 CLAUDE.md，敏感任務要明講</li>
+  </ul>
+</div>
+
+<div class="page-nav">
+  <a href="A13-驗證程式.html">
+    <span class="label">← 上一章</span>
+    <span class="title">Chapter 13 · 怎麼驗證 Claude 做的事</span>
+  </a>
+  <a href="homework-出缺勤練習.html" class="next">
+    <span class="label">前往 →</span>
+    <span class="title">回家作業</span>
+  </a>
+</div>
+
+</main>
+</div>
+</body>
+</html>

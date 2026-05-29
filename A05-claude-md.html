@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter 5 · CLAUDE.md — Cowork 教學</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+<div class="site">
+
+<aside class="sidebar">
+  <a class="sidebar-brand" href="index.html">
+    Cowork 教學
+    <small>給人資同事的 6 小時旅程</small>
+  </a>
+
+  <div class="sidebar-section">
+    <div class="sidebar-heading">開始</div>
+    <a class="sidebar-link" href="index.html">首頁</a>
+    <a class="sidebar-link" href="序章.html">序章：終點預覽</a>
+  </div>
+
+  <div class="sidebar-section">
+    <div class="sidebar-heading">基本功 · Chapter</div>
+    <a class="sidebar-link" href="A01-claude-是什麼.html"><span class="num">1</span>Claude 是什麼</a>
+    <a class="sidebar-link" href="A02-安裝設定.html"><span class="num">2</span>安裝設定</a>
+    <a class="sidebar-link" href="A03-prompt-基本功.html"><span class="num">3</span>Prompt 基本功</a>
+    <a class="sidebar-link" href="A04-上下文與檔案.html"><span class="num">4</span>上下文與檔案</a>
+    <a class="sidebar-link active" href="A05-claude-md.html"><span class="num">5</span>CLAUDE.md</a>
+    <a class="sidebar-link" href="A06-skills.html"><span class="num">6</span>Skills</a>
+    <a class="sidebar-link" href="A07-connector.html"><span class="num">7</span>Connector</a>
+    <a class="sidebar-link" href="A08-json-設定檔.html"><span class="num">8</span>JSON 設定檔</a>
+    <a class="sidebar-link" href="A09-claude-in-chrome.html"><span class="num">9</span>Claude in Chrome</a>
+    <a class="sidebar-link" href="A10-隱私與不可逆.html"><span class="num">10</span>隱私與不可逆</a>
+    <a class="sidebar-link" href="A11-artifacts.html"><span class="num">11</span>Artifacts</a>
+    <a class="sidebar-link" href="A12-排程.html"><span class="num">12</span>排程</a>
+    <a class="sidebar-link" href="A13-驗證程式.html"><span class="num">13</span>怎麼驗證 Claude 做的事</a>
+  </div>
+
+  <div class="sidebar-section">
+    <div class="sidebar-heading">進階補充</div>
+    <a class="sidebar-link" href="subagent.html">Sub-agent</a>
+  </div>
+
+  <div class="sidebar-section">
+    <div class="sidebar-heading">回家作業</div>
+    <a class="sidebar-link" href="homework-出缺勤練習.html">出缺勤紀錄練習</a>
+  </div>
+</aside>
+
+<main class="main">
+
+<h1>
+  <span class="chapter-label">Chapter 5 · 基本功</span>
+  CLAUDE.md — 給 Claude 的長期記憶
+</h1>
+
+<p style="color:#7F8C8D;">⏱ 預估 6 分鐘讀完，加上小練習共 15 分鐘</p>
+
+<div class="box box-concept">
+  <div class="box-title">💡 一句話講完</div>
+  <p>CLAUDE.md 是<strong>一個純文字檔</strong>，Claude 每次對話自動讀。把你的角色、偏好、守則寫進去，<strong>不用每次重新講「我是 HR」「請列計畫」</strong>。</p>
+</div>
+
+  <div class="box box-concept">
+  <div class="box-title">💡 什麼是md檔</div>
+  <p>.md 檔就是「Markdown 檔案」的簡稱。 它本質上就是一個純文字檔案（就像 .txt 檔），但它最厲害的地方在於：你可以用一些非常直覺的「符號」（例如 #、*、-）來做排版。</p>
+</div>
+
+<h2>接著 Chapter 4 講的：Claude「跨對話會忘」</h2>
+
+<p>Chapter 4 提到，Claude 在一次對話內記得整個脈絡，<strong>但開新對話就忘了</strong>。問題是：</p>
+
+<ul>
+  <li>每次對話開頭都要說「我是 HR」、「公司是 X」、「請用台灣繁中」、「敏感資料用代號」⋯</li>
+  <li>同事用同一台電腦，每次問 Claude 都要重新自我介紹</li>
+  <li>常常忘記講某個重要設定，Claude 就會做錯</li>
+</ul>
+
+<p><strong>CLAUDE.md 就是解法</strong>。寫一次，永遠生效。</p>
+
+<h2>CLAUDE.md 怎麼運作</h2>
+
+<ol>
+  <li>你建一個叫 <code>CLAUDE.md</code> 的純文字檔（markdown 格式，用記事本就能寫）</li>
+  <li>放在 Claude 看得到的位置（下面講）</li>
+  <li>每次 Claude 開新對話，<strong>自動把它讀進去</strong>當作上下文一部分</li>
+  <li>所以對話一開始 Claude 就「知道」你的偏好</li>
+</ol>
+
+<h2>放哪裡？兩個層級</h2>
+
+<table>
+  <tr>
+    <th>位置</th>
+    <th>什麼時候生效</th>
+    <th>適合放什麼</th>
+  </tr>
+  <tr>
+    <td><code>~/.claude/CLAUDE.md</code><br>（個人全域）</td>
+    <td>所有對話都讀</td>
+    <td>你的身份、語言偏好、安全守則、常用工具</td>
+  </tr>
+  <tr>
+    <td>連接資料夾根目錄的 <code>CLAUDE.md</code><br>（例 <code>~/Desktop/人資/CLAUDE.md</code>）</td>
+    <td>使用該資料夾時讀</td>
+    <td>該專案專屬規則 — 例如「出勤檔案命名格式」、「請假類型清單」</td>
+  </tr>
+</table>
+
+<p>兩個可以同時存在 — Claude 會兩個都讀，專案級的 CLAUDE.md 覆蓋（或補充）全域的。</p>
+
+<h2>該寫什麼？HR 同事範本</h2>
+
+<p>下面是一個適合 HR 的 <code>~/.claude/CLAUDE.md</code> 起手式：</p>
+
+<pre><code># 我是誰
+我是某公司人資，30 人規模的軟體公司。
+主要工作：招募、薪資、出缺勤、員工關係。
+
+# 對話偏好
+- 用台灣繁中口語回我，不要太正式
+- 不用太多 emoji（最多 1-2 個重點）
+- 列點時用簡短句子，不用長篇大論
+
+# 工作環境
+- 我的工作資料夾在 ~/Desktop/人資/
+- 真實員工資料在 .attendance-skill/ 跟 出勤/ 內
+- 練習 / 測試資料在 practice_data/
+
+# 安全守則
+- 員工真名一律用代號（A、B、C），不要在輸出顯示真名
+- 含密鑰的檔（如 notify_config.json）只讀不寫不複製到對話
+- 刪檔、覆寫、寄信、發 webhook 這些動作，先列計畫等我點頭再做
+
+# 工作風格
+- 任何「建構任務」（要寫程式 / 設計流程 / 蓋 skill）先寫一份簡短 PRD 給我看，再動手
+- 看到我講「我覺得 ___」想做某事，先反問清楚需求，不要直接照做
+- 出錯了直接說「這裡卡住」，不要硬幹</code></pre>
+
+<div class="box box-warning">
+  <div class="box-title">⚠️ CLAUDE.md 別寫太肥</div>
+  <p>CLAUDE.md 每次都會佔上下文額度。<strong>越長 Claude 越難記重點</strong>。控制在一頁以內（約 300 字 / 50 行內）最有效。</p>
+  <p>原則：</p>
+  <ul>
+    <li>只寫<strong>每次都受用</strong>的東西，一次性的別寫</li>
+    <li>具體 > 抽象（「員工真名用代號」 > 「注意隱私」）</li>
+    <li>定期回去刪掉用不到的條目</li>
+  </ul>
+</div>
+
+<h2>CLAUDE.md vs Skill — 兩個概念不要搞混</h2>
+
+<table>
+  <tr>
+    <th></th>
+    <th>CLAUDE.md</th>
+    <th>Skill</th>
+  </tr>
+  <tr>
+    <td>本質</td>
+    <td>偏好 / 守則 / 你是誰</td>
+    <td>工作流程 / 能力</td>
+  </tr>
+  <tr>
+    <td>觸發</td>
+    <td>每次對話自動讀</td>
+    <td>看到符合任務描述才用</td>
+  </tr>
+  <tr>
+    <td>內容</td>
+    <td>純文字</td>
+    <td>SKILL.md + Python 腳本</td>
+  </tr>
+  <tr>
+    <td>例子</td>
+    <td>「我是 HR、用代號、列計畫」</td>
+    <td>「整理 Excel」、「跑 attendance」</td>
+  </tr>
+</table>
+
+<hr>
+
+<div class="box box-exercise">
+  <div class="box-title">🛠 小練習：寫你自己的 CLAUDE.md</div>
+  <p>感受「Claude 永遠記得你的偏好」的差別。</p>
+
+  <h4>步驟</h4>
+  <ol>
+    <li>對話框貼這段（讓 Claude 幫你建檔）：</li>
+  </ol>
+
+  <div class="prompt">
+    <p>請幫我建一份 <code>~/.claude/CLAUDE.md</code>。內容：</p>
+    <p>1. 我是某公司 HR，30 人規模軟體公司<br>
+    2. 對話用台灣繁中口語，emoji 不要太多<br>
+    3. 員工真名一律用代號（A、B、C），不要在輸出顯示真名<br>
+    4. 重大動作（刪檔、寫 Excel、寄信）先列計畫等我點頭<br>
+    5. 我的工作資料夾是 ~/Desktop/人資/</p>
+    <p>請先列出你要寫的完整內容給我看，我確認後再建檔。</p>
+  </div>
+
+  <p>2. Claude 列計畫 → 你看 OK → 說 proceed → 建檔。</p>
+
+  <p>3. <strong>關掉這個對話</strong>，<strong>開新對話</strong>，問：</p>
+
+  <div class="prompt">
+    <p>嗨，請列出王小明、李大華、陳美玲三位同事這個月各請了幾天假（你編假資料就好）。</p>
+  </div>
+
+  <p>觀察 Claude 怎麼回應 — 它應該<strong>自動用代號</strong>（A、B、C 或同事 #1、#2、#3），不會直接寫真名。</p>
+
+  <h4>練習目的</h4>
+  <ul>
+    <li>體驗「跨對話的長期記憶」生效</li>
+    <li>看出 CLAUDE.md 怎麼影響每一次對話的輸出</li>
+    <li>明白以後不用重新解釋自己是誰、要什麼風格</li>
+  </ul>
+</div>
+
+<div class="box box-check">
+  <div class="box-title">✅ 走完 Chapter 5 你要能...</div>
+  <ul>
+    <li>說出 CLAUDE.md 是什麼（給 Claude 的長期記憶 / 偏好設定）</li>
+    <li>知道它跟 Skill 的差別（規則 vs 能力）</li>
+    <li>知道兩個放置層級：個人全域 vs 專案資料夾</li>
+    <li>寫完自己的 CLAUDE.md，體驗到「不用每次重新介紹自己」</li>
+  </ul>
+</div>
+
+<div class="page-nav">
+  <a href="A04-上下文與檔案.html">
+    <span class="label">← 上一章</span>
+    <span class="title">Chapter 4 · 上下文與檔案</span>
+  </a>
+  <a href="A06-skills.html" class="next">
+    <span class="label">下一章 →</span>
+    <span class="title">Chapter 6 · Skills</span>
+  </a>
+</div>
+
+</main>
+</div>
+</body>
+</html>

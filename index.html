@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cowork 教學 — 給人資同事</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+<div class="site">
+
+<aside class="sidebar">
+  <a class="sidebar-brand" href="index.html">
+    Cowork 教學
+    <small>給人資同事的 6 小時旅程</small>
+  </a>
+
+  <div class="sidebar-section">
+    <div class="sidebar-heading">開始</div>
+    <a class="sidebar-link active" href="index.html">首頁</a>
+    <a class="sidebar-link" href="序章.html">序章：終點預覽</a>
+  </div>
+
+  <div class="sidebar-section">
+    <div class="sidebar-heading">基本功 · Chapter</div>
+    <a class="sidebar-link" href="A01-claude-是什麼.html"><span class="num">1</span>Claude 是什麼</a>
+    <a class="sidebar-link" href="A02-安裝設定.html"><span class="num">2</span>安裝設定</a>
+    <a class="sidebar-link" href="A03-prompt-基本功.html"><span class="num">3</span>Prompt 基本功</a>
+    <a class="sidebar-link" href="A04-上下文與檔案.html"><span class="num">4</span>上下文與檔案</a>
+    <a class="sidebar-link" href="A05-claude-md.html"><span class="num">5</span>CLAUDE.md</a>
+    <a class="sidebar-link" href="A06-skills.html"><span class="num">6</span>Skills</a>
+    <a class="sidebar-link" href="A07-connector.html"><span class="num">7</span>Connector</a>
+    <a class="sidebar-link" href="A08-json-設定檔.html"><span class="num">8</span>JSON 設定檔</a>
+    <a class="sidebar-link" href="A09-claude-in-chrome.html"><span class="num">9</span>Claude in Chrome</a>
+    <a class="sidebar-link" href="A10-隱私與不可逆.html"><span class="num">10</span>隱私與不可逆</a>
+    <a class="sidebar-link" href="A11-artifacts.html"><span class="num">11</span>Artifacts</a>
+    <a class="sidebar-link" href="A12-排程.html"><span class="num">12</span>排程</a>
+    <a class="sidebar-link" href="A13-驗證程式.html"><span class="num">13</span>怎麼驗證 Claude 做的事</a>
+  </div>
+
+  <div class="sidebar-section">
+    <div class="sidebar-heading">進階補充</div>
+    <a class="sidebar-link" href="subagent.html">Sub-agent</a>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-heading">回家作業</div>
+    <a class="sidebar-link" href="homework-出缺勤練習.html">出缺勤紀錄練習</a>
+  </div>
+</aside>
+
+<main class="main">
+
+<section class="hero">
+  <h1>用六小時，跟 Claude 蓋出一套出勤整理工具</h1>
+  <p>給沒寫過程式的人資同事 — 從第一次跟 AI 對話，到讓 Claude 自動每月撈 Discord 出缺勤、產 Excel、發通知。</p>
+  <p style="margin-top: 18px;">
+    <a class="btn" href="序章.html">先看 30 秒終點 →</a>
+    &nbsp;
+    <a class="btn btn-secondary" href="A01-claude-是什麼.html">直接從 Chapter 1 開始</a>
+  </p>
+</section>
+
+<section>
+  <h2>這份教學是怎麼設計的</h2>
+  <p>分成兩段：</p>
+  <ul>
+    <li><strong>基本功 · Chapter（~4 小時）</strong>：13 個概念章節，每章都有一個小練習。寫打油詩、做生日表、抓 Google Doodle... 純粹讓你熟悉工具。</li>
+    <li><strong>回家作業</strong>：把學到的東西用在你公司真實的「出缺勤紀錄整理」任務上 — 你的需求、你的版本。</li>
+  </ul>
+</section>
+
+<section class="section-block">
+  <h2>基本功 · Chapter <span class="duration">13 章 · ~5 小時</span></h2>
+  <div class="lesson-grid">
+
+    <a class="lesson-card partA" href="A01-claude-是什麼.html">
+      <span class="badge">Chapter 1</span>
+      <h3>Claude 是什麼</h3>
+      <div class="desc">跟 ChatGPT 比有什麼不同、產品家族、為什麼這份教學用 Desktop App + Cowork</div>
+      <div class="meta">⏱ 5 min · 🛠 打油詩練習</div>
+    </a>
+
+    <a class="lesson-card partA" href="A02-安裝設定.html">
+      <span class="badge">Chapter 2</span>
+      <h3>安裝 Desktop App + 啟用 Cowork</h3>
+      <div class="desc">下載、登入、開啟 Cowork、連接你的「人資」資料夾</div>
+      <div class="meta">⏱ 8 min · 🛠 列資料夾練習</div>
+    </a>
+
+    <a class="lesson-card partA" href="A03-prompt-基本功.html">
+      <span class="badge">Chapter 3</span>
+      <h3>Prompt 基本功</h3>
+      <div class="desc">具體、脈絡、限制 — 同一任務寫好 prompt vs 壞 prompt 對照</div>
+      <div class="meta">⏱ 7 min · 🛠 生日邀請信對照</div>
+    </a>
+
+    <a class="lesson-card partA" href="A04-上下文與檔案.html">
+      <span class="badge">Chapter 4</span>
+      <h3>上下文與檔案</h3>
+      <div class="desc">Claude 怎麼「看」檔案、為什麼會忘記、Skills 怎麼自動觸發</div>
+      <div class="meta">⏱ 7 min · 🛠 摘要履歷</div>
+    </a>
+
+    <a class="lesson-card partA" href="A05-claude-md.html">
+      <span class="badge">Chapter 5</span>
+      <h3>CLAUDE.md</h3>
+      <div class="desc">給 Claude 的長期記憶 — 寫一次永遠生效的你的偏好、守則、角色</div>
+      <div class="meta">⏱ 6 min · 🛠 寫你的 CLAUDE.md</div>
+    </a>
+
+    <a class="lesson-card partA" href="A06-skills.html">
+      <span class="badge">Chapter 6</span>
+      <h3>Skills</h3>
+      <div class="desc">Claude 的外掛工具包 — xlsx、docx、pptx、pdf、schedule</div>
+      <div class="meta">⏱ 8 min · 🛠 壽星表 + 歡迎信</div>
+    </a>
+
+    <a class="lesson-card partA" href="A07-connector.html">
+      <span class="badge">Chapter 7</span>
+      <h3>Connector</h3>
+      <div class="desc">把 Claude 接到外部服務 — Slack、Drive、Notion、Gmail、Asana...</div>
+      <div class="meta">⏱ 7 min · 🛠 裝 Google Drive Connector</div>
+    </a>
+
+    <a class="lesson-card partA" href="A08-json-設定檔.html">
+      <span class="badge">Chapter 8</span>
+      <h3>JSON 設定檔</h3>
+      <div class="desc">為什麼程式需要「設定檔」、JSON 長什麼樣、人也看得懂的格式</div>
+      <div class="meta">⏱ 6 min · 🛠 員工資料轉 JSON</div>
+    </a>
+
+    <a class="lesson-card partA" href="A09-claude-in-chrome.html">
+      <span class="badge">Chapter 9</span>
+      <h3>Claude in Chrome</h3>
+      <div class="desc">讓 Claude 操作你的 Chrome — 登入後的私人內容才抓得到</div>
+      <div class="meta">⏱ 7 min · 🛠 抓 Google Doodle</div>
+    </a>
+
+    <a class="lesson-card partA" href="A10-隱私與不可逆.html">
+      <span class="badge">Chapter 10</span>
+      <h3>隱私與不可逆</h3>
+      <div class="desc">什麼資料不該餵 Claude、不可逆操作怎麼處理</div>
+      <div class="meta">⏱ 8 min · 🛠 偵測密鑰練習</div>
+    </a>
+
+    <a class="lesson-card partA" href="A11-artifacts.html">
+      <span class="badge">Chapter 11</span>
+      <h3>Artifacts</h3>
+      <div class="desc">活的工作頁面 — 每次打開自動更新，適合儀表板場景</div>
+      <div class="meta">⏱ 6 min · 🛠 剩餘工作日</div>
+    </a>
+
+    <a class="lesson-card partA" href="A12-排程.html">
+      <span class="badge">Chapter 12</span>
+      <h3>排程</h3>
+      <div class="desc">每天 / 每週 / 每月自動跑 — 一次型也行</div>
+      <div class="meta">⏱ 5 min · 🛠 桌面通知</div>
+    </a>
+
+    <a class="lesson-card partA" href="A13-驗證程式.html">
+      <span class="badge">Chapter 13</span>
+      <h3>怎麼驗證 Claude 做的事</h3>
+      <div class="desc">不會寫程式也能確認對錯 — 五個驗證手法。學完前面 12 章後最該收尾的能力</div>
+      <div class="meta">⏱ 8 min · 🛠 故意藏地雷的員工資料</div>
+    </a>
+
+  </div>
+</section>
+
+
+<section class="section-block">
+  <h2>進階補充</h2>
+  <p>有興趣再看，不影響你完成回家作業。</p>
+  <div class="lesson-grid">
+<a class="lesson-card partA" href="subagent.html">
+      <span class="badge" style="background:#95A5A6;">進階</span>
+      <h3>Sub-agent</h3>
+      <div class="desc">派出「另一個 Claude」處理子任務，主對話不被吃 — 大量搜尋摘要時超好用</div>
+    </a>
+  </div>
+</section>
+
+<section class="section-block">
+  <h2>回家作業</h2>
+  <p>13 個 Chapter 走完，是時候把零件接起來用在真實工作上。</p>
+  <div class="lesson-grid">
+    <a class="lesson-card partA" href="homework-出缺勤練習.html" style="border-color:#E67E22;">
+      <span class="badge" style="background:#E67E22;">回家作業</span>
+      <h3>出缺勤紀錄練習</h3>
+      <div class="desc">用發想提示引導你，把出缺勤整理的需求自己寫成 prompt，再交給 Claude 蓋。沒有標準答案，只有你公司的真實版本。</div>
+    </a>
+  </div>
+</section>
+
+<div class="footer">
+  <p>內部教學使用 · 內容含 webhook 密鑰請勿外流 · 維護者：chris</p>
+</div>
+
+</main>
+</div>
+</body>
+</html>

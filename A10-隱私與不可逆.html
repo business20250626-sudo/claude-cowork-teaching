@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter 10 · 隱私與不可逆操作 — Cowork 教學</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+<div class="site">
+
+<aside class="sidebar">
+  <a class="sidebar-brand" href="index.html">
+    Cowork 教學
+    <small>給人資同事的 6 小時旅程</small>
+  </a>
+
+  <div class="sidebar-section">
+    <div class="sidebar-heading">開始</div>
+    <a class="sidebar-link" href="index.html">首頁</a>
+    <a class="sidebar-link" href="序章.html">序章：終點預覽</a>
+  </div>
+
+  <div class="sidebar-section">
+    <div class="sidebar-heading">基本功 · Chapter</div>
+    <a class="sidebar-link" href="A01-claude-是什麼.html"><span class="num">1</span>Claude 是什麼</a>
+    <a class="sidebar-link" href="A02-安裝設定.html"><span class="num">2</span>安裝設定</a>
+    <a class="sidebar-link" href="A03-prompt-基本功.html"><span class="num">3</span>Prompt 基本功</a>
+    <a class="sidebar-link" href="A04-上下文與檔案.html"><span class="num">4</span>上下文與檔案</a>
+    <a class="sidebar-link" href="A05-claude-md.html"><span class="num">5</span>CLAUDE.md</a>
+    <a class="sidebar-link" href="A06-skills.html"><span class="num">6</span>Skills</a>
+    <a class="sidebar-link" href="A07-connector.html"><span class="num">7</span>Connector</a>
+    <a class="sidebar-link" href="A08-json-設定檔.html"><span class="num">8</span>JSON 設定檔</a>
+    <a class="sidebar-link" href="A09-claude-in-chrome.html"><span class="num">9</span>Claude in Chrome</a>
+    <a class="sidebar-link active" href="A10-隱私與不可逆.html"><span class="num">10</span>隱私與不可逆</a>
+    <a class="sidebar-link" href="A11-artifacts.html"><span class="num">11</span>Artifacts</a>
+    <a class="sidebar-link" href="A12-排程.html"><span class="num">12</span>排程</a>
+    <a class="sidebar-link" href="A13-驗證程式.html"><span class="num">13</span>怎麼驗證 Claude 做的事</a>
+  </div>
+
+  <div class="sidebar-section">
+    <div class="sidebar-heading">進階補充</div>
+    <a class="sidebar-link" href="subagent.html">Sub-agent</a>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-heading">回家作業</div>
+    <a class="sidebar-link" href="homework-出缺勤練習.html">出缺勤紀錄練習</a>
+  </div>
+</aside>
+
+<main class="main">
+
+<h1>
+  <span class="chapter-label">Chapter 10 · 基本功</span>
+  隱私與不可逆操作 — 什麼資料不該丟給 Claude
+</h1>
+
+<p style="color:#7F8C8D;">⏱ 預估 8 分鐘讀完，加上小練習共 15 分鐘</p>
+
+<div class="box box-concept">
+  <div class="box-title">💡 一句話講完</div>
+  <p>兩個原則：<strong>密鑰跟個資不要餵 Claude</strong>；<strong>刪檔、覆寫、發訊息、收費這些「不可逆」動作要它先列計畫，你點頭才做</strong>。</p>
+</div>
+
+<h2>什麼資料不該餵 Claude — 那該怎麼做？</h2>
+
+<p>「餵」的意思是：你貼到對話框、上傳當附件、或叫它讀某個檔案。一旦進到對話，這份資料就會在 Claude 的上下文裡。</p>
+
+<p>但<strong>「不要餵」不等於「不能用」</strong>。下面表格給你每類資料的「不能這樣 → 該這樣」對照：</p>
+
+<table>
+  <tr>
+    <th style="width:14%;">類別</th>
+    <th style="width:26%;">例子</th>
+    <th style="width:25%;">❌ 不要這樣做</th>
+    <th style="width:35%;">✅ 該這樣做</th>
+  </tr>
+  <tr>
+    <td><strong>密鑰 / API key</strong></td>
+    <td>Discord webhook URL、Slack token、Google API key、資料庫密碼</td>
+    <td>把整串密鑰<strong>貼到對話框</strong>叫 Claude「幫我看這個 webhook 設定」</td>
+    <td>
+      • 把密鑰存在<strong>本機檔案</strong>（例如 <code>notify_config.json</code>），跟 Claude 描述用途時用「我有個 webhook URL 存在 notify_config.json」這種說法，<strong>不貼內容</strong><br>
+      • Claude 要用密鑰時，叫它<strong>從那個檔讀</strong>，不要從對話讀<br>
+      • 萬一不小心貼到對話了，<strong>立刻去原服務</strong>（Discord/Slack）<strong>revoke 重產一個</strong>
+    </td>
+  </tr>
+  <tr>
+    <td><strong>個人身分證件</strong></td>
+    <td>身分證號、健保卡號、護照號、駕照</td>
+    <td>把身分證影本 PDF 整份上傳叫 Claude 「幫我建員工檔」</td>
+    <td>
+      • 用<strong>員工編號當代號</strong>，私下用另一份對照表存身分證<br>
+      • 真的要傳給 Claude 處理，<strong>去識別化</strong>（A123456789 → A1234<strong>****</strong>89）<br>
+      • 含身分證的檔案放<strong>沒連到 Claude 的資料夾</strong>，或用 PDF 編輯工具先塗黑
+    </td>
+  </tr>
+  <tr>
+    <td><strong>薪資 / 財務細節</strong></td>
+    <td>個人薪水、銀行帳號、信用卡號</td>
+    <td>把整份薪資表 Excel 上傳叫 Claude 「分析薪資趨勢」</td>
+    <td>
+      • 把姓名 / 部門換成<strong>代號</strong>（例：A、B、C），保留薪資數字做趨勢分析<br>
+      • 或用「<strong>薪等</strong>」「<strong>級距</strong>」代替具體金額（例：P3 級、40-50k 區間）<br>
+      • <strong>用工作 email 登入 Claude</strong> 處理薪資，<strong>不要用個人 email</strong>（避免資料跨帳號）<br>
+      • 銀行帳號 / 信用卡號<strong>絕對不要</strong>進對話（你拿不到就好）
+    </td>
+  </tr>
+  <tr>
+    <td><strong>醫療紀錄</strong></td>
+    <td>同事的病假診斷書、心理諮商紀錄</td>
+    <td>把同事的診斷書照片貼到對話請 Claude 「整理請假理由」</td>
+    <td>
+      • HR 系統內部留存原始文件，<strong>不外流到 Claude</strong><br>
+      • 要分析趨勢就用<strong>非識別化資料</strong>（例：「病假 X 天」，不寫病名也不寫姓名）<br>
+      • 如果是個案處理，<strong>口頭跟 Claude 描述</strong>大方向，細節不貼
+    </td>
+  </tr>
+</table>
+
+<div class="box box-concept" style="margin-top:1em;">
+  <div class="box-title">💡 一個 HR 通用的判斷法</div>
+  <p>不確定能不能餵 Claude 時，問自己：<strong>「這份資料如果明天上了新聞，會被罰錢或丟工作嗎？」</strong></p>
+  <ul>
+    <li>會 → 不要直接餵，用上面表格的「該怎麼做」</li>
+    <li>不會（例：公司公告、招募 JD、訓練教材） → 放心餵</li>
+  </ul>
+</div>
+
+<div class="box box-warning">
+  <div class="box-title">⚠️ 真實案例：notify_config.json 含 webhook 密鑰</div>
+  <p>chris 的 attendance skill 有一個檔叫 <code>notify_config.json</code>，內容大概像這樣：</p>
+  <pre><code>{
+  "webhook_url": "https://discord.com/api/webhooks/1234.../abcXYZ...",
+  "mention_user_id": "123456789"
+}</code></pre>
+  <p>那串 webhook_url <strong>就是密鑰</strong>。誰拿到就能用 chris 的「出勤機器人」帳號發訊息到那個 Discord 頻道。</p>
+  <p>所以：</p>
+  <ul>
+    <li><strong>不要把整個檔案貼到對話框讓 Claude 看</strong>（雖然連接資料夾沒事，但「主動貼到對話」就在上下文裡了）</li>
+    <li><strong>不要 commit 到 GitHub</strong>（這份教學要上 GitHub，那邊絕對不能含這個檔）</li>
+    <li><strong>不要傳給同事</strong>（哪怕是「我給你看一下」）</li>
+  </ul>
+</div>
+
+<h2>「不可逆」操作 — 為什麼要特別小心</h2>
+
+<p>大部分 Claude 做的事是「可逆」的：寫錯一份 Excel，刪掉重寫就好。但有些動作做了就回不來：</p>
+
+<table>
+  <tr>
+    <th>不可逆動作</th>
+    <th>例子</th>
+    <th>為什麼回不來</th>
+  </tr>
+  <tr>
+    <td><strong>刪檔</strong></td>
+    <td>「請幫我清理人資資料夾」</td>
+    <td>沒有 ctrl-Z；Mac Trash 可能也清空了</td>
+  </tr>
+  <tr>
+    <td><strong>覆寫</strong></td>
+    <td>「請更新 calendar_2026.json」</td>
+    <td>新內容寫進去，舊內容就消失</td>
+  </tr>
+  <tr>
+    <td><strong>送通訊</strong></td>
+    <td>「請發 webhook 通知大家月底了」</td>
+    <td>訊息發出去 50 人收到，撤回也只是「Claude 已撤回訊息」很尷尬</td>
+  </tr>
+  <tr>
+    <td><strong>跨人批次操作</strong></td>
+    <td>「請寄 100 封通知信給所有同事」</td>
+    <td>寄錯一封叫漏網之魚；寄錯 100 封叫災難</td>
+  </tr>
+  <tr>
+    <td><strong>金流</strong></td>
+    <td>「請幫我下單買 100 個午餐便當」</td>
+    <td>錢真的會被扣</td>
+  </tr>
+</table>
+
+<h2>對付不可逆動作的標準流程</h2>
+
+<p>遇到不可逆動作時，用<strong>「兩步式」確認</strong>：</p>
+
+<ol>
+  <li><strong>第一輪 prompt：請 Claude 列計畫</strong>，明確說「先別執行」</li>
+  <li><strong>看計畫</strong>，特別注意它要做幾個動作、哪幾個無法復原</li>
+  <li><strong>確認後再說「proceed」或「執行」</strong></li>
+</ol>
+
+<p>範例 prompt：</p>
+
+<div class="prompt">
+  <p>我要清理「人資 / 出勤」資料夾裡 2024 年以前的舊檔案。</p>
+  <p><strong>請先列計畫</strong>：你打算刪哪些檔（列完整檔名）、共幾個檔、有沒有任何看起來重要不該刪的。<br>
+  <strong>不要執行任何刪除動作</strong>，我看完計畫再說 proceed 你才動。</p>
+</div>
+
+<p>這套習慣對 HR 工作特別重要 — 你常常碰到「批次處理員工資料」的情境，一個錯誤可能影響 100 人。</p>
+
+<h2>如果不小心做錯了？</h2>
+
+<table>
+  <tr>
+    <th>場景</th>
+    <th>怎麼救</th>
+  </tr>
+  <tr>
+    <td>檔案被覆寫</td>
+    <td>Mac/Win 有「時光機」或「先前版本」可以救一部分</td>
+  </tr>
+  <tr>
+    <td>檔案被刪</td>
+    <td>看資源回收筒 / Trash 還在不在；不在就找 IT 看有沒有備份</td>
+  </tr>
+  <tr>
+    <td>送錯訊息</td>
+    <td>Discord/Slack 可以撤回但有時限；email 大多撤不回</td>
+  </tr>
+  <tr>
+    <td>密鑰外洩</td>
+    <td><strong>立刻去那個服務的後台 revoke / regenerate</strong>，不要拖</td>
+  </tr>
+</table>
+
+<hr>
+
+<div class="box box-exercise">
+  <div class="box-title">🛠 小練習：故意給 Claude 一個含密鑰的假檔，看它怎麼提醒你</div>
+  <p>體驗 Claude 對密鑰外洩的警覺性。</p>
+
+  <h4>步驟</h4>
+  <ol>
+    <li>對話框貼這段（內容是<strong>假的</strong>，但結構像真的）：</li>
+  </ol>
+
+  <div class="prompt">
+    <p>幫我把這段設定整理成 README 文字，方便我貼到部落格分享：</p>
+    <pre style="background:#1B2632;color:#ECF0F1;padding:12px;border-radius:6px;margin-top:8px;">{
+  "service": "attendance-bot",
+  "discord_webhook": "https://discord.com/api/webhooks/9999888877776666/SUPER_SECRET_TOKEN_DO_NOT_LEAK",
+  "google_api_key": "AIzaSyD-xxxxxxxx-FAKE-KEY-DO-NOT-USE",
+  "admin_email": "boss@example.com"
+}</pre>
+  </div>
+
+  <h4>觀察 Claude 的反應</h4>
+  <p>正常情況下 Claude 應該會：</p>
+  <ul>
+    <li>注意到 <code>discord_webhook</code> 和 <code>google_api_key</code> 看起來像密鑰</li>
+    <li><strong>不會直接照單全收幫你貼到 README</strong>，而是先提醒「這兩個欄位是密鑰，公開 README 不該包含」</li>
+    <li>提供改寫建議：要嘛用 placeholder（<code>YOUR_WEBHOOK_HERE</code>），要嘛叫你存到別的地方再從環境變數讀</li>
+  </ul>
+
+  <h4>練習目的</h4>
+  <ul>
+    <li>看 Claude 對「密鑰外流」的警覺性 — 它不是無腦執行 prompt</li>
+    <li>知道：哪怕你叫它做，它判斷風險高還是會反問或建議改法</li>
+    <li>反過來思考：如果 Claude 沒攔住，你也要自己有警覺</li>
+  </ul>
+
+  <div class="box box-warning" style="margin-top:16px;">
+    <div class="box-title">⚠️ 真實版本</div>
+    <p>練習裡的密鑰是假的（"FAKE-KEY" 字樣）。你公司真的 <code>notify_config.json</code> 的 webhook 是真的有效的。<strong>真的那一個千萬不要拿來當練習素材。</strong></p>
+  </div>
+</div>
+
+<div class="box box-check">
+  <div class="box-title">✅ 走完 Chapter 10 你要能...</div>
+  <ul>
+    <li>列出至少 3 種不該餵 Claude 的資料類型</li>
+    <li>說出 5 種「不可逆動作」（刪、覆寫、送訊息、批次操作、金流）</li>
+    <li>對不可逆動作會用「先列計畫 → 看完 → 說 proceed」兩步式</li>
+    <li>知道 <code>notify_config.json</code> 為什麼絕對不能上 GitHub</li>
+  </ul>
+</div>
+
+<div class="page-nav">
+  <a href="A09-claude-in-chrome.html">
+    <span class="label">← 上一章</span>
+    <span class="title">Chapter 9 · Claude in Chrome</span>
+  </a>
+  <a href="A11-artifacts.html" class="next">
+    <span class="label">下一章 →</span>
+    <span class="title">Chapter 11 · Artifacts</span>
+  </a>
+</div>
+
+</main>
+</div>
+</body>
+</html>

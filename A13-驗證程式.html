@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter 13 · 怎麼驗證 Claude 寫的東西 — Cowork 教學</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+<div class="site">
+
+<aside class="sidebar">
+  <a class="sidebar-brand" href="index.html">
+    Cowork 教學
+    <small>給人資同事的 6 小時旅程</small>
+  </a>
+
+  <div class="sidebar-section">
+    <div class="sidebar-heading">開始</div>
+    <a class="sidebar-link" href="index.html">首頁</a>
+    <a class="sidebar-link" href="序章.html">序章：終點預覽</a>
+  </div>
+
+  <div class="sidebar-section">
+    <div class="sidebar-heading">基本功 · Chapter</div>
+    <a class="sidebar-link" href="A01-claude-是什麼.html"><span class="num">1</span>Claude 是什麼</a>
+    <a class="sidebar-link" href="A02-安裝設定.html"><span class="num">2</span>安裝設定</a>
+    <a class="sidebar-link" href="A03-prompt-基本功.html"><span class="num">3</span>Prompt 基本功</a>
+    <a class="sidebar-link" href="A04-上下文與檔案.html"><span class="num">4</span>上下文與檔案</a>
+    <a class="sidebar-link" href="A05-claude-md.html"><span class="num">5</span>CLAUDE.md</a>
+    <a class="sidebar-link" href="A06-skills.html"><span class="num">6</span>Skills</a>
+    <a class="sidebar-link" href="A07-connector.html"><span class="num">7</span>Connector</a>
+    <a class="sidebar-link" href="A08-json-設定檔.html"><span class="num">8</span>JSON 設定檔</a>
+    <a class="sidebar-link" href="A09-claude-in-chrome.html"><span class="num">9</span>Claude in Chrome</a>
+    <a class="sidebar-link" href="A10-隱私與不可逆.html"><span class="num">10</span>隱私與不可逆</a>
+    <a class="sidebar-link" href="A11-artifacts.html"><span class="num">11</span>Artifacts</a>
+    <a class="sidebar-link" href="A12-排程.html"><span class="num">12</span>排程</a>
+    <a class="sidebar-link active" href="A13-驗證程式.html"><span class="num">13</span>怎麼驗證 Claude 做的事</a>
+  </div>
+
+  <div class="sidebar-section">
+    <div class="sidebar-heading">進階補充</div>
+    <a class="sidebar-link" href="subagent.html">Sub-agent</a>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-heading">回家作業</div>
+    <a class="sidebar-link" href="homework-出缺勤練習.html">出缺勤紀錄練習</a>
+  </div>
+</aside>
+
+<main class="main">
+
+<h1>
+  <span class="chapter-label">Chapter 13 · 基本功</span>
+  怎麼驗證 Claude 做的事對不對
+</h1>
+
+<p style="color:#7F8C8D;">⏱ 預估 8 分鐘讀完，加上小練習共 20 分鐘</p>
+
+<div class="box box-concept">
+  <div class="box-title">💡 一句話講完</div>
+  <p>你不用會寫程式，但<strong>一定要會驗證</strong>。Claude 偶爾會「自信地寫錯」 — 看起來合理、講得頭頭是道，但實際上不對。這章教你五個驗證手法，套在 Python / Excel / Word / Artifact 都通。</p>
+</div>
+
+<h2>為什麼這個技能比「會寫」更重要</h2>
+
+<p>對 HR 同事來說：</p>
+
+<ul>
+  <li>你<strong>不會自己寫 Python</strong>，所以蓋出來的程式 Claude 寫的</li>
+  <li>但<strong>跑壞的後果你扛</strong> — 出勤算錯一個小時，全公司每個人都受影響</li>
+  <li>所以你的核心能力不是「寫」，而是「<strong>確認它寫的對不對</strong>」</li>
+</ul>
+
+<p>想成你是品管 / 監工 — 蓋房子的是 Claude，但你得會驗收。</p>
+
+<div class="box box-warning">
+  <div class="box-title">⚠️ Claude 最常錯的三種情況</div>
+  <ul>
+    <li><strong>中文字串處理</strong>：全形 vs 半形、繁體 vs 簡體、空白字元差異</li>
+    <li><strong>邊界條件</strong>：月底、跨年、空輸入、極大/極小值、農曆閏月</li>
+    <li><strong>它「假設」了你的資料格式</strong>：它以為你的 Excel 標題在第 1 列，但你其實第 3 列才開始</li>
+  </ul>
+  <p>知道這三類最危險，驗證時優先針對這些測。</p>
+</div>
+
+<h2>五個驗證方法（從簡單到深入）</h2>
+
+<h3>方法 1：請 Claude 用中文解釋它寫了什麼</h3>
+
+<p>最低門檻、最快用。看完它的解釋，問自己「邏輯通嗎？」</p>
+
+<div class="prompt">
+  <p>請用中文逐段解釋這段程式碼在做什麼，每段不超過兩句話。<br>
+  如果有「你自己做的假設」（例如：我以為你的資料長這樣），請特別標出來。</p>
+</div>
+
+<p><strong>關鍵</strong>：注意它說的「假設」。如果它假設錯了，程式跑得起來但結果不對。</p>
+
+<h3>方法 2：給已知答案的測試案例</h3>
+
+<p>你心裡想好幾組「輸入 → 應該的輸出」。請 Claude 跑這幾組，比對結果。</p>
+
+<div class="prompt">
+  <p>請用下面三組測試案例執行你剛寫的程式，把輸出貼給我：</p>
+  <p>案例 1：輸入「@王小明 5/13 病假」<br>
+  期望：姓名=王小明、日期=2026-05-13、假別=病假、時數=8</p>
+  <p>案例 2：輸入「@李大華 6/1 上午請假」<br>
+  期望：姓名=李大華、日期=2026-06-01、假別=未指定、時數=3.5</p>
+  <p>案例 3：輸入「@陳美玲 5/26-5/29 出國度假」<br>
+  期望：4 筆紀錄（5/26、5/27、5/28、5/29 各一），總時數 32</p>
+</div>
+
+<p>跑出來不對的案例 → 回報「案例 2 期望 3.5，實際 4」，請它修。</p>
+
+<h3>方法 3：故意給「壞輸入」</h3>
+
+<p>正常輸入會跑，但異常輸入會不會壞？</p>
+
+<table>
+  <tr>
+    <th>壞輸入類型</th>
+    <th>例子</th>
+  </tr>
+  <tr>
+    <td>空值</td>
+    <td>傳一個沒內容的字串「」進去</td>
+  </tr>
+  <tr>
+    <td>多餘空白</td>
+    <td>「 王小明 」前後有空白</td>
+  </tr>
+  <tr>
+    <td>不完整資訊</td>
+    <td>「明天請假」（沒給日期）、「請假」（沒給姓名）</td>
+  </tr>
+  <tr>
+    <td>特殊字元</td>
+    <td>含 emoji、含全形空格、含 @@@</td>
+  </tr>
+  <tr>
+    <td>極端日期</td>
+    <td>跨年（12/30-1/2）、月底（5/31 vs 5/32）</td>
+  </tr>
+</table>
+
+<div class="prompt">
+  <p>請故意用下面這些「不正常」的輸入測試你的程式，並告訴我：<br>
+  - 哪些會被優雅處理（標記為「未知」或「需人工確認」）<br>
+  - 哪些會壞掉（程式中斷、結果錯誤）</p>
+  <p>測試輸入：<br>
+  1. 空字串<br>
+  2. 「請假」（沒名字也沒日期）<br>
+  3. 「@王小明 13/45 病假」（無效日期）<br>
+  4. 「@王小明 5/13 OOO假」（不認識的假別）</p>
+</div>
+
+<h3>方法 4：逐項對「驗收清單」</h3>
+
+<p>列出你想要的行為清單，請 Claude 自己對照。</p>
+
+<div class="prompt">
+  <p>請對照下面這份驗收清單，每項說「✅ 符合」「❌ 不符合」「⚠️ 部分符合（補充原因）」：</p>
+  <p>1. xlsx 第一列是欄位標題（姓名、部門、生日）<br>
+  2. 標題列有加底色<br>
+  3. 欄寬適中，不會太窄看不到內容<br>
+  4. 資料按入職日期由舊到新排序<br>
+  5. 沒有重複的員工<br>
+  6. 6 月生日的員工有 5 位</p>
+</div>
+
+<p>這招對「Excel 看起來對不對」「Word 排版對不對」特別好用。</p>
+
+<h3>方法 5：開新對話讓「另一個 Claude」code review</h3>
+
+<p>把 Claude 寫好的程式碼貼到<strong>新對話</strong>，請它從零看一次。</p>
+
+<div class="prompt">
+  <p>下面是一段別人寫的 Python，<br>
+  目的是解析 Discord 訊息中的請假紀錄。<br>
+  請你：<br>
+  1. 找出潛在的 bug 或邏輯漏洞<br>
+  2. 列出沒處理到的邊界條件<br>
+  3. 中文俗稱「我覺得這段怪怪的」的地方</p>
+  <p>不要客氣，找越多越好。</p>
+  <p>[貼程式碼]</p>
+</div>
+
+<p><strong>為什麼新對話？</strong> 同一個對話的 Claude 會「捍衛自己的程式」（因為是它寫的）。新對話它沒包袱，比較會挑毛病。</p>
+
+<h2>HR 場景：剛產出的 Excel 怎麼驗證？</h2>
+
+<p>用 5 個方法的簡化版：</p>
+
+<ol>
+  <li><strong>打開檔案肉眼掃</strong>：標題、欄位、底色、第一筆資料對不對</li>
+  <li><strong>挑 2-3 筆抽查</strong>：手算一次薪資 / 工時，跟 Claude 算的比對</li>
+  <li><strong>看排序</strong>：你說「依入職日期排」，第一筆真的是最早的嗎</li>
+  <li><strong>找邊界</strong>：跨月的、有半天的、無效的，怎麼處理</li>
+  <li><strong>問 Claude</strong>：「你產這份 Excel 時做了哪些假設？有沒有資料你跳過了？」</li>
+</ol>
+
+<hr>
+
+<div class="box box-exercise">
+  <div class="box-title">🛠 小練習：故意拿你知道答案的資料測 Claude</div>
+  <p>核心思路：你<strong>事先知道答案</strong>，所以能驗證 Claude 對不對。</p>
+
+  <h4>步驟</h4>
+  <ol>
+    <li>對話框貼這段（內含一筆「故意有問題」的資料）：</li>
+  </ol>
+
+  <div class="prompt">
+    <p>我有 6 筆員工資料，請整理成 JSON。欄位：姓名、部門、入職日期（YYYY-MM-DD）、特休天數。</p>
+    <p>1. 王小明，人資部，2024-03-15 入職，特休 14 天<br>
+    2. 李大華，工程部，2023-01-05 入職，特休 14 天<br>
+    3. 陳美玲，業務部，2025-08-12 入職，特休 7 天<br>
+    4. 林志強，設計部，二〇二三 年 5 月，特休 10 天<br>
+    5. 黃淑芬，營運部，2026-04-30 入職，特休 7 天<br>
+    6. 周文傑，業務部，2024-12-25 入職，特休 14 天</p>
+  </div>
+
+  <h4>驗證重點（這份資料故意藏了 2 個地雷）</h4>
+  <ol>
+    <li><strong>地雷 1</strong>：第 4 筆「二〇二三年 5 月」中文數字 + 沒給「日」 — Claude 怎麼處理？</li>
+    <li><strong>地雷 2</strong>：第 5 筆 2026-04-30 入職但特休只有 7 天？看起來邏輯怪（剛來不到一個月就有特休？） — Claude 會發現嗎</li>
+  </ol>
+
+  <h4>用 5 個方法逐一驗證</h4>
+  <ul>
+    <li><strong>方法 1</strong>：「請解釋你怎麼處理第 4 筆？」 — 看它假設什麼</li>
+    <li><strong>方法 2</strong>：「第 1 筆 expected 是 {姓名: 王小明, 部門: 人資部, ...}，對嗎？」</li>
+    <li><strong>方法 3</strong>：再追加一筆「黃小華」（沒給部門），看它怎麼處理</li>
+    <li><strong>方法 4</strong>：「請對照清單：6 筆都有嗎？日期都是 YYYY-MM-DD 格式嗎？特休天數都是數字嗎？」</li>
+    <li><strong>方法 5</strong>：開新對話，把 Claude 的 JSON 貼進去，問「這份資料有沒有什麼怪怪的？」</li>
+  </ul>
+
+  <h4>練習目的</h4>
+  <ul>
+    <li>體驗「故意藏地雷」這個驗證思維</li>
+    <li>看不同方法各能抓到什麼問題</li>
+    <li>明白：你<strong>不需要會寫程式</strong>，但你會驗證 → 你就能信任 Claude 的產出</li>
+  </ul>
+</div>
+
+<div class="box box-warning">
+  <div class="box-title">⚠️ 驗證 ≠ 鑽牛角尖</div>
+  <p>不是每件事都要五個方法跑一輪。輕量任務（寫一封信、列一份名單）肉眼掃一下就好。<strong>越重要、越自動化、越無法事後反悔</strong>的東西，驗證越要徹底。</p>
+  <p>排序原則：</p>
+  <ul>
+    <li>一次性內部用 → 方法 1（解釋）就夠</li>
+    <li>會給別人看的 → 加方法 4（驗收清單）</li>
+    <li>會自動跑的 (排程、SKILL.md) → 五個方法都跑一次</li>
+  </ul>
+</div>
+
+<div class="box box-check">
+  <div class="box-title">✅ 走完 Chapter 13 你要能...</div>
+  <ul>
+    <li>說出至少 3 個驗證 Claude 產出的方法</li>
+    <li>知道「請 Claude 解釋它的假設」是最快的第一招</li>
+    <li>會故意拿「你知道答案的資料」測它</li>
+    <li>知道 Claude 最容易在中文 / 邊界 / 假設這三類出錯</li>
+    <li>進 Practice 之後，每個檔案產出都會用至少 1 個方法驗過</li>
+  </ul>
+</div>
+
+<div class="page-nav">
+  <a href="A12-排程.html">
+    <span class="label">← 上一章</span>
+    <span class="title">Chapter 12 · 排程</span>
+  </a>
+  <a href="homework-出缺勤練習.html" class="next">
+    <span class="label">下一章 →</span>
+    <span class="title">回家作業 · 出缺勤紀錄練習</span>
+  </a>
+</div>
+
+</main>
+</div>
+</body>
+</html>

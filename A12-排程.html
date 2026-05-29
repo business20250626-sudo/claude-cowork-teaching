@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter 12 · 排程任務 — Cowork 教學</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+<div class="site">
+
+<aside class="sidebar">
+  <a class="sidebar-brand" href="index.html">
+    Cowork 教學
+    <small>給人資同事的 6 小時旅程</small>
+  </a>
+
+  <div class="sidebar-section">
+    <div class="sidebar-heading">開始</div>
+    <a class="sidebar-link" href="index.html">首頁</a>
+    <a class="sidebar-link" href="序章.html">序章：終點預覽</a>
+  </div>
+
+  <div class="sidebar-section">
+    <div class="sidebar-heading">基本功 · Chapter</div>
+    <a class="sidebar-link" href="A01-claude-是什麼.html"><span class="num">1</span>Claude 是什麼</a>
+    <a class="sidebar-link" href="A02-安裝設定.html"><span class="num">2</span>安裝設定</a>
+    <a class="sidebar-link" href="A03-prompt-基本功.html"><span class="num">3</span>Prompt 基本功</a>
+    <a class="sidebar-link" href="A04-上下文與檔案.html"><span class="num">4</span>上下文與檔案</a>
+    <a class="sidebar-link" href="A05-claude-md.html"><span class="num">5</span>CLAUDE.md</a>
+    <a class="sidebar-link" href="A06-skills.html"><span class="num">6</span>Skills</a>
+    <a class="sidebar-link" href="A07-connector.html"><span class="num">7</span>Connector</a>
+    <a class="sidebar-link" href="A08-json-設定檔.html"><span class="num">8</span>JSON 設定檔</a>
+    <a class="sidebar-link" href="A09-claude-in-chrome.html"><span class="num">9</span>Claude in Chrome</a>
+    <a class="sidebar-link" href="A10-隱私與不可逆.html"><span class="num">10</span>隱私與不可逆</a>
+    <a class="sidebar-link" href="A11-artifacts.html"><span class="num">11</span>Artifacts</a>
+    <a class="sidebar-link active" href="A12-排程.html"><span class="num">12</span>排程</a>
+    <a class="sidebar-link" href="A13-驗證程式.html"><span class="num">13</span>怎麼驗證 Claude 做的事</a>
+  </div>
+
+  <div class="sidebar-section">
+    <div class="sidebar-heading">進階補充</div>
+    <a class="sidebar-link" href="subagent.html">Sub-agent</a>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-heading">回家作業</div>
+    <a class="sidebar-link" href="homework-出缺勤練習.html">出缺勤紀錄練習</a>
+  </div>
+</aside>
+
+<main class="main">
+
+<h1>
+  <span class="chapter-label">Chapter 12 · 基本功</span>
+  排程任務 — 讓 Claude 在指定時間自己跑
+</h1>
+
+<p style="color:#7F8C8D;">⏱ 預估 5 分鐘讀完，加上小練習共 10 分鐘</p>
+
+<div class="box box-concept">
+  <div class="box-title">💡 一句話講完</div>
+  <p>排程 = 「Claude 在指定時間自己做這件事」。<strong>重複型</strong>（每天 / 每週 / 每月）跟<strong>一次型</strong>（明天下午 3 點）都行。設好之後不用你開 App，到時間它自己會跑。</p>
+</div>
+
+<h2>排程的兩種類型</h2>
+
+<table>
+  <tr>
+    <th>類型</th>
+    <th>例子</th>
+    <th>適合</th>
+  </tr>
+  <tr>
+    <td><strong>重複（recurring）</strong></td>
+    <td>「每天早上 9 點」、「每週一」、「每月 15 號和月底」</td>
+    <td>例行公事 — 出勤整理、週報、每日提醒</td>
+  </tr>
+  <tr>
+    <td><strong>一次型（one-off）</strong></td>
+    <td>「明天下午 3 點提醒我」、「在 10 分鐘後寄出這封信」</td>
+    <td>單一事件 — 個別提醒、延遲執行</td>
+  </tr>
+</table>
+
+<h2>怎麼設一個排程</h2>
+
+<p>直接跟 Claude 講就好。它會自動觸發 schedule skill。</p>
+
+<table>
+  <tr>
+    <th>你說</th>
+    <th>Claude 會設成</th>
+  </tr>
+  <tr>
+    <td>「每天早上 9 點提醒我...」</td>
+    <td>每天 09:00 重複</td>
+  </tr>
+  <tr>
+    <td>「每月 15 號和月底跑出勤整理」</td>
+    <td>每月 15 號 + 每月最後一天 兩個排程</td>
+  </tr>
+  <tr>
+    <td>「下週一早上提醒我交報告」</td>
+    <td>下週一 09:00 一次型</td>
+  </tr>
+  <tr>
+    <td>「每小時抓一次最新匯率存進資料夾」</td>
+    <td>每小時重複</td>
+  </tr>
+</table>
+
+<h2>排程跑的時候會發生什麼</h2>
+
+<ol>
+  <li>到指定時間，Claude 自動開一個新對話</li>
+  <li>它會用你當初設排程時給的 prompt 開始做事</li>
+  <li>做完之後通常會 ping 你（看你怎麼設）</li>
+  <li>你可以打開那個對話看它做了什麼、結果如何</li>
+</ol>
+
+<p>你不用一直開著 App — 排程是 Claude 那邊跑的，不是本機 cron。</p>
+
+<h2>怎麼看 / 管理 已設的排程</h2>
+
+<p>左側欄會有「Tasks」或「Scheduled Tasks」分頁，列出你所有的排程。可以：</p>
+
+<ul>
+  <li>看下次什麼時候跑</li>
+  <li>看過去跑過幾次、結果是什麼</li>
+  <li>暫停 / 刪除某個排程</li>
+  <li>改時間或改 prompt</li>
+</ul>
+
+<div class="box box-warning">
+  <div class="box-title">⚠️ 排程涉及不可逆操作要小心</div>
+  <p>排程很方便，但如果你設了一個「每天自動寄信給全部同事」的排程，<strong>除錯時它每天都會寄</strong>。設排程前先想：</p>
+  <ul>
+    <li>這個動作是不是包含送通訊、發 webhook、寫資料庫？</li>
+    <li>如果跑壞了，影響範圍多大？</li>
+    <li>先<strong>手動跑過一次確認結果 OK</strong>，再設成排程</li>
+  </ul>
+  <p>先手動跑一次月中、結果 OK 了，再放心設「每月 15 號自動跑」。</p>
+</div>
+
+<hr>
+
+<div class="box box-exercise">
+  <div class="box-title">🛠 小練習：排程跑完後，跳一個桌面通知</div>
+  <p>體驗「Claude 跑完一個任務後主動<strong>跳桌面通知</strong>」這個流程。比 Claude 視窗的訊息更顯眼 — 你正在做別的事也會看到。</p>
+
+  <p>實務場景：以後  自動每月跑兩次，跑完你不會一直盯著 Claude，但<strong>桌面通知一彈出來</strong>你就知道好了。</p>
+
+  <h4>步驟</h4>
+  <ol>
+    <li>對話框貼這段：</li>
+  </ol>
+
+  <div class="prompt">
+    <p>請幫我設一個一次性排程，<strong>3 分鐘後</strong>執行。</p>
+    <p>內容：<br>
+    1. 數一下「人資」資料夾裡有幾個 .html 檔<br>
+    2. 用桌面通知告訴我結果<br>
+       - Mac 用 osascript display notification<br>
+       - Windows 用 PowerShell BurntToast 或 msg<br>
+       Claude 你判斷我是哪個系統自己選<br>
+    3. 通知標題：「Claude 任務完成」<br>
+       通知內容：「人資資料夾有 X 個 html 檔（YYYY-MM-DD HH:MM）」</p>
+    <p>設好告訴我：<br>
+    - 幾點幾分會跑<br>
+    - 我去哪管理這個排程</p>
+  </div>
+
+  <h4>預期</h4>
+  <ul>
+    <li>Claude 設好一次性排程（左側 Tasks 看得到，3 分鐘後執行）</li>
+    <li>3 分鐘後 Claude 在背景跑 → 你正在做別的事 → <strong>螢幕右上角（Mac）或右下角（Win）跳一個系統通知</strong>「Claude 任務完成 · 人資資料夾有 12 個 html 檔...」</li>
+    <li>你回去打開 Claude 對話視窗，看得到完整 log</li>
+  </ul>
+
+  <h4>觀察重點</h4>
+  <ul>
+    <li>感受「不用一直開著 Claude 也能知道任務跑完」</li>
+    <li>桌面通知是<strong>作業系統</strong>跳的，不是 Claude App 跳的 — 所以連 Claude 視窗最小化都能看到</li>
+    <li>這就是 Practice 7 結束後跑完通知你的雛形（雛形用桌面通知；之後實際上線可以改成 Discord webhook）</li>
+  </ul>
+</div>
+
+<div class="box box-check">
+  <div class="box-title">✅ 走完 Chapter 12 你要能...</div>
+  <ul>
+    <li>說出排程的兩種類型：重複 vs 一次型</li>
+    <li>用自然語言給 Claude 設一個排程（不用記 cron 語法）</li>
+    <li>知道去哪裡看/管理已設的排程</li>
+    <li>明白設排程前要先手動跑過一次確認，特別是含不可逆動作的</li>
+  </ul>
+</div>
+
+<div class="page-nav">
+  <a href="A11-artifacts.html">
+    <span class="label">← 上一章</span>
+    <span class="title">Chapter 11 · Artifacts</span>
+  </a>
+  <a href="A13-驗證程式.html" class="next">
+    <span class="label">下一章 →</span>
+    <span class="title">Chapter 13 · 怎麼驗證 Claude 做的事</span>
+  </a>
+</div>
+
+</main>
+</div>
+</body>
+</html>

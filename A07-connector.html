@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter 7 · Connector — Cowork 教學</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+<div class="site">
+
+<aside class="sidebar">
+  <a class="sidebar-brand" href="index.html">
+    Cowork 教學
+    <small>給人資同事的 6 小時旅程</small>
+  </a>
+
+  <div class="sidebar-section">
+    <div class="sidebar-heading">開始</div>
+    <a class="sidebar-link" href="index.html">首頁</a>
+    <a class="sidebar-link" href="序章.html">序章：終點預覽</a>
+  </div>
+
+  <div class="sidebar-section">
+    <div class="sidebar-heading">基本功 · Chapter</div>
+    <a class="sidebar-link" href="A01-claude-是什麼.html"><span class="num">1</span>Claude 是什麼</a>
+    <a class="sidebar-link" href="A02-安裝設定.html"><span class="num">2</span>安裝設定</a>
+    <a class="sidebar-link" href="A03-prompt-基本功.html"><span class="num">3</span>Prompt 基本功</a>
+    <a class="sidebar-link" href="A04-上下文與檔案.html"><span class="num">4</span>上下文與檔案</a>
+    <a class="sidebar-link" href="A05-claude-md.html"><span class="num">5</span>CLAUDE.md</a>
+    <a class="sidebar-link" href="A06-skills.html"><span class="num">6</span>Skills</a>
+    <a class="sidebar-link active" href="A07-connector.html"><span class="num">7</span>Connector</a>
+    <a class="sidebar-link" href="A08-json-設定檔.html"><span class="num">8</span>JSON 設定檔</a>
+    <a class="sidebar-link" href="A09-claude-in-chrome.html"><span class="num">9</span>Claude in Chrome</a>
+    <a class="sidebar-link" href="A10-隱私與不可逆.html"><span class="num">10</span>隱私與不可逆</a>
+    <a class="sidebar-link" href="A11-artifacts.html"><span class="num">11</span>Artifacts</a>
+    <a class="sidebar-link" href="A12-排程.html"><span class="num">12</span>排程</a>
+    <a class="sidebar-link" href="A13-驗證程式.html"><span class="num">13</span>怎麼驗證 Claude 做的事</a>
+  </div>
+
+  <div class="sidebar-section">
+    <div class="sidebar-heading">進階補充</div>
+    <a class="sidebar-link" href="subagent.html">Sub-agent</a>
+  </div>
+
+  <div class="sidebar-section">
+    <div class="sidebar-heading">回家作業</div>
+    <a class="sidebar-link" href="homework-出缺勤練習.html">出缺勤紀錄練習</a>
+  </div>
+</aside>
+
+<main class="main">
+
+<h1>
+  <span class="chapter-label">Chapter 7 · 基本功</span>
+  Connector — 把 Claude 接到外部服務
+</h1>
+
+<p style="color:#7F8C8D;">⏱ 預估 7 分鐘讀完，加上小練習共 15 分鐘</p>
+
+<div class="box box-concept">
+  <div class="box-title">💡 一句話講完</div>
+  <p>Connector 是<strong>「Claude 跟外部服務（Slack / Google Drive / Notion / Gmail / Asana...）對話的橋樑」</strong>。從 Connector Registry 一鍵裝、授權，Claude 就能用你的帳號讀 / 寫那些服務。</p>
+</div>
+
+<h2>Connector 跟 Skill 差在哪？</h2>
+
+<table>
+  <tr>
+    <th></th>
+    <th>Skill（Chapter 6 講過）</th>
+    <th>Connector（這章）</th>
+  </tr>
+  <tr>
+    <td>本質</td>
+    <td>工作流程 / 能力</td>
+    <td>外部服務的<strong>橋樑</strong></td>
+  </tr>
+  <tr>
+    <td>例子</td>
+    <td>xlsx skill（會做 Excel）、attendance skill（會跑出勤）</td>
+    <td>Slack connector（會發 Slack）、Drive connector（會存 Drive）</td>
+  </tr>
+  <tr>
+    <td>從哪來</td>
+    <td>你 / 工程師寫；或內建</td>
+    <td>從 <strong>Connector Registry</strong> 裝官方版</td>
+  </tr>
+  <tr>
+    <td>需要授權</td>
+    <td>不用</td>
+    <td>要 — 等於登入該服務</td>
+  </tr>
+</table>
+
+<p>口語版差別：<strong>Skill = Claude 自己會做 / Connector = Claude 能用外面的東西</strong>。</p>
+
+<h2>HR 同事常用的 Connector</h2>
+
+<table>
+  <tr>
+    <th>Connector</th>
+    <th>HR 場景</th>
+  </tr>
+  <tr>
+    <td><strong>Google Drive</strong></td>
+    <td>把出勤 xlsx 直接存進公司 Drive 共享資料夾，不用手動上傳</td>
+  </tr>
+  <tr>
+    <td><strong>Slack</strong></td>
+    <td>「Claude 跑完出勤整理 → 自動發 Slack 通知人資頻道」</td>
+  </tr>
+  <tr>
+    <td><strong>Gmail</strong></td>
+    <td>「請寄一封信給今天面試的候選人，附上時間表」</td>
+  </tr>
+  <tr>
+    <td><strong>Notion</strong></td>
+    <td>「請從 Notion 內部文件庫找『新人到職 SOP』，做成 Word 給我」</td>
+  </tr>
+  <tr>
+    <td><strong>Asana / Linear / Jira</strong></td>
+    <td>「列出本週我要處理的招募任務」</td>
+  </tr>
+  <tr>
+    <td><strong>GitHub</strong></td>
+    <td>（這個教學就用到 — 把教學 push 到 repo）</td>
+  </tr>
+</table>
+
+<h2>怎麼裝一個 Connector</h2>
+
+<ol>
+  <li>在 Claude 對話裡<strong>直接講需求</strong>，例如：「我想接 Google Drive 進來」</li>
+  <li>Claude 會自動到 Connector Registry 找對應的，建議你裝哪個</li>
+  <li>你按「裝」之後，Claude 會跳出該服務的<strong>授權頁面</strong>（例如 Google OAuth）</li>
+  <li>你用該服務的帳號登入授權</li>
+  <li>裝好了，Claude 就能用</li>
+</ol>
+
+<p>不用研究 API、不用敲指令。整個流程跟「裝手機 App 加授權」差不多。</p>
+
+<h2>Connector vs Claude in Chrome（為什麼有兩個？）</h2>
+
+<table>
+  <tr>
+    <th></th>
+    <th>Connector</th>
+    <th>Claude in Chrome（Chapter 9 細講）</th>
+  </tr>
+  <tr>
+    <td>用什麼接</td>
+    <td>該服務的<strong>官方 API</strong></td>
+    <td>你登入好的<strong>瀏覽器</strong></td>
+  </tr>
+  <tr>
+    <td>穩定度</td>
+    <td>高 — API 不太會改</td>
+    <td>中 — 網站改版可能會壞</td>
+  </tr>
+  <tr>
+    <td>限制</td>
+    <td>該服務要支援、有時要 admin 批准</td>
+    <td>沒限制，看得到網頁就能用</td>
+  </tr>
+  <tr>
+    <td>適合</td>
+    <td>主流公開服務（Drive、Slack 等）</td>
+    <td>沒 API 的、私人 server、要登入個人帳號的</td>
+  </tr>
+</table>
+
+
+<div class="box box-warning">
+  <div class="box-title">⚠️ 授權 = Claude 用你的帳號做事</div>
+  <p>裝 Connector 等於<strong>給 Claude 一份你的帳號鑰匙</strong>。它能看、能改、能寄 — 用你的名義。</p>
+  <ul>
+    <li>只裝<strong>你信任的官方 Connector</strong>（從 Registry 來的）</li>
+    <li>第一次授權時看清楚<strong>權限範圍</strong>（例：Drive 是「只讀」還是「能寫」）</li>
+    <li>用工作 email 帳號接公司服務，<strong>不要混用</strong>個人帳號</li>
+    <li>用不到的 Connector <strong>定期清掉</strong>（少一個 = 少一個風險）</li>
+  </ul>
+</div>
+
+<hr>
+
+<div class="box box-exercise">
+  <div class="box-title">🛠 小練習：裝一個 Google Drive Connector 試試</div>
+  <p>體驗「Claude 用你的帳號讀外部服務」這個流程。</p>
+
+  <h4>步驟</h4>
+  <ol>
+    <li>確認你有 Google 帳號（個人或工作帳號都行，先用個人練習比較安全）</li>
+    <li>對話框貼這段：</li>
+  </ol>
+
+  <div class="prompt">
+    <p>我想接 Google Drive。請：</p>
+    <p>1. 幫我從 Connector Registry 找 Google Drive connector，告訴我要授權哪些權限<br>
+    2. 引導我完成授權流程<br>
+    3. 接好之後，幫我列出我 Drive「最近 7 天」修改過的 5 個檔案</p>
+    <p>授權頁面跳出來時你停下來等我點過，再繼續。</p>
+  </div>
+
+  <h4>預期會看到</h4>
+  <ul>
+    <li>Claude 找到 Drive connector，列出它會要什麼權限（看 / 寫 / 刪？）</li>
+    <li>跳出 Google 授權頁面 → 你點允許</li>
+    <li>授權後，Claude 列出你 Drive 最近修改的檔案</li>
+  </ul>
+
+  <h4>觀察重點</h4>
+  <ul>
+    <li>授權頁明確列出 Claude 能做什麼 — 是「Read」還是「Read & Write」</li>
+    <li>感受「Claude 用你的身分」的差別 — 它看到的就是你 Drive 的東西，不是公開資料</li>
+    <li>之後對話可以直接說「請把這份 xlsx 存到我 Drive 的『人資』資料夾」，自然語言觸發</li>
+  </ul>
+
+  <p>練習完不需要的話，到 Cowork 設定撤銷授權即可。</p>
+</div>
+
+<div class="box box-check">
+  <div class="box-title">✅ 走完 Chapter 7 你要能...</div>
+  <ul>
+    <li>說出 Connector 跟 Skill 差別（外部服務橋樑 vs 內建工作流程）</li>
+    <li>列出 3 個 HR 場景可以用的 Connector</li>
+    <li>說出 Connector 跟 Claude in Chrome 大致的選用時機差別</li>
+    <li>知道授權 = 給 Claude 你的帳號鑰匙，要小心權限範圍</li>
+  </ul>
+</div>
+
+<div class="page-nav">
+  <a href="A06-skills.html">
+    <span class="label">← 上一章</span>
+    <span class="title">Chapter 6 · Skills</span>
+  </a>
+  <a href="A08-json-設定檔.html" class="next">
+    <span class="label">下一章 →</span>
+    <span class="title">Chapter 8 · JSON 設定檔</span>
+  </a>
+</div>
+
+</main>
+</div>
+</body>
+</html>

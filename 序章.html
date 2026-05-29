@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>序章：終點預覽 — Cowork 教學</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+<div class="site">
+
+<aside class="sidebar">
+  <a class="sidebar-brand" href="index.html">
+    Cowork 教學
+    <small>給人資同事的 6 小時旅程</small>
+  </a>
+
+  <div class="sidebar-section">
+    <div class="sidebar-heading">開始</div>
+    <a class="sidebar-link" href="index.html">首頁</a>
+    <a class="sidebar-link active" href="序章.html">序章：終點預覽</a>
+  </div>
+
+  <div class="sidebar-section">
+    <div class="sidebar-heading">基本功 · Chapter</div>
+    <a class="sidebar-link" href="A01-claude-是什麼.html"><span class="num">1</span>Claude 是什麼</a>
+    <a class="sidebar-link" href="A02-安裝設定.html"><span class="num">2</span>安裝設定</a>
+    <a class="sidebar-link" href="A03-prompt-基本功.html"><span class="num">3</span>Prompt 基本功</a>
+    <a class="sidebar-link" href="A04-上下文與檔案.html"><span class="num">4</span>上下文與檔案</a>
+    <a class="sidebar-link" href="A05-claude-md.html"><span class="num">5</span>CLAUDE.md</a>
+    <a class="sidebar-link" href="A06-skills.html"><span class="num">6</span>Skills</a>
+    <a class="sidebar-link" href="A07-connector.html"><span class="num">7</span>Connector</a>
+    <a class="sidebar-link" href="A08-json-設定檔.html"><span class="num">8</span>JSON 設定檔</a>
+    <a class="sidebar-link" href="A09-claude-in-chrome.html"><span class="num">9</span>Claude in Chrome</a>
+    <a class="sidebar-link" href="A10-隱私與不可逆.html"><span class="num">10</span>隱私與不可逆</a>
+    <a class="sidebar-link" href="A11-artifacts.html"><span class="num">11</span>Artifacts</a>
+    <a class="sidebar-link" href="A12-排程.html"><span class="num">12</span>排程</a>
+    <a class="sidebar-link" href="A13-驗證程式.html"><span class="num">13</span>怎麼驗證 Claude 做的事</a>
+  </div>
+
+  <div class="sidebar-section">
+    <div class="sidebar-heading">進階補充</div>
+    <a class="sidebar-link" href="subagent.html">Sub-agent</a>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-heading">回家作業</div>
+    <a class="sidebar-link" href="homework-出缺勤練習.html">出缺勤紀錄練習</a>
+  </div>
+</aside>
+
+<main class="main">
+
+<h1>
+  <span class="chapter-label">序章</span>
+  你六小時後會做出這個
+</h1>
+
+<p>學任何東西最痛苦的是「不知道在學什麼」。所以在開始之前，先讓你看完整跑通的 attendance skill 長什麼樣。看完之後再進入 Chapter 1。</p>
+
+<div class="callout">
+  你最後會打一句「<span style="color:#E67E22;">請執行月底出勤整理</span>」<br>
+  Claude 就會幫你做完接下來十二步。
+</div>
+
+<h2>完成後，你能做到的事</h2>
+
+<p>打開 Claude Desktop App，輸入這個指令：</p>
+
+<div class="prompt">
+  <p>請執行月底出勤整理。</p>
+</div>
+
+<p>然後 Claude 會自動做完這些事（你只要在旁邊看）：</p>
+
+<div class="demo-frame">
+  <div class="terminal-line"><span class="user">▸ 第 1 步</span>　跑 <code style="color:#fff;background:rgba(255,255,255,0.1)">workday.py</code> 確認今天是月底（不是的話自己停止）</div>
+  <div class="terminal-line"><span class="user">▸ 第 2 步</span>　請求你授權「人資」資料夾</div>
+  <div class="terminal-line"><span class="user">▸ 第 3 步</span>　打開 Chrome 連到 Discord「練習頻道」</div>
+  <div class="terminal-line"><span class="user">▸ 第 4 步</span>　自動往上 scroll 抓本月所有訊息</div>
+  <div class="terminal-line"><span class="user">▸ 第 5 步</span>　把訊息存成 <code style="color:#fff;background:rgba(255,255,255,0.1)">raw_messages.json</code></div>
+  <div class="terminal-line"><span class="user">▸ 第 6 步</span>　跑你寫的 <code style="color:#fff;background:rgba(255,255,255,0.1)">parser.py</code> 解析「@王小明 5/13 病假」這種訊息</div>
+  <div class="terminal-line"><span class="user">▸ 第 7 步</span>　產出 <code style="color:#fff;background:rgba(255,255,255,0.1)">月底出勤-2026-05-29.xlsx</code></div>
+  <div class="terminal-line"><span class="user">▸ 第 8 步</span>　把 parser 不確定的訊息列到 <code style="color:#fff;background:rgba(255,255,255,0.1)">月底有疑慮的資料.txt</code></div>
+  <div class="terminal-line"><span class="user">▸ 第 9 步</span>　發 webhook 通知練習 Discord 頻道：「出勤表執行好囉」</div>
+  <div class="terminal-line"><span class="user">▸ 第 10 步</span>　回報結果摘要給你看</div>
+</div>
+
+<p>這整段做完，<strong>真的真的</strong>只要你打那一句。其他都是 Claude 跟著你寫好的 SKILL.md 自己跑。</p>
+
+<div class="screenshot">[此處插入 demo GIF：對 Claude 輸入指令 → Claude 跑完所有步驟 → 終端顯示成功]</div>
+
+<h2>但你不只是「會用」這個工具</h2>
+
+<p>這份教學的目標是 <strong>「親手蓋出來」</strong>，不是按按鈕。所以你會：</p>
+
+<ul>
+  <li>學 13 個核心觀念（13 個 Chapter）— 每個都是 Claude 世界的基本零件</li>
+  <li>用學到的東西，在「回家作業」把出缺勤紀錄整理流程蓋出來 — 你自己的需求、你自己的版本</li>
+  <li>第一次端到端跑通的那一刻，是<strong>你做的</strong>，不是別人給你的</li>
+</ul>
+
+<p>而且 — <strong>你不需要會寫程式</strong>。你的任務是用自然語言跟 Claude 講清楚要做什麼，Claude 負責寫程式。但你要看得懂它寫了什麼。</p>
+
+<h2>大概要花多少時間</h2>
+
+<table>
+  <tr>
+    <th>段落</th>
+    <th>內容</th>
+    <th>建議時間</th>
+  </tr>
+  <tr>
+    <td>基本功 · Chapter</td>
+    <td>13 個概念章節 + 13 個小練習</td>
+    <td>約 4 小時（建議拆 2 次）</td>
+  </tr>
+  <tr>
+    <td>回家作業</td>
+    <td>把學到的用在公司真實出缺勤任務</td>
+    <td>看你需求 — 通常 2-3 小時</td>
+  </tr>
+  <tr>
+    <td>總計</td>
+    <td></td>
+    <td><strong>約 6 小時，建議分 2-3 次完成</strong></td>
+  </tr>
+</table>
+
+<h2>開始之前你需要準備</h2>
+
+<ul>
+  <li>一台能裝軟體的電腦（Mac 或 Windows）</li>
+  <li>一個你會用的 email（Chapter 2 註冊 Claude 用）</li>
+  <li>大約一小時的不被打擾時間（第一次學要專心）</li>
+  <li>有問題可以問的對象（同事 / chris / 直接問 Claude）</li>
+</ul>
+
+<div class="box box-concept">
+  <div class="box-title">💡 一個重要心態</div>
+  <p>學 Claude 不是學考試。<strong>多試錯沒關係</strong> — 跟 Claude 對話就像跟同事討論，講錯了 prompt、結果不對，你重講一次或補充說明就好。沒有「按錯按鈕資料就毀了」這種事（除非你叫它刪檔，那個我們 Chapter 10 會專門講）。</p>
+</div>
+
+<p style="text-align:center; margin: 48px 0 32px;">
+  <a class="btn" href="A01-claude-是什麼.html">準備好了，開始 Chapter 1 →</a>
+</p>
+
+<div class="page-nav">
+  <a href="index.html">
+    <span class="label">← 回到</span>
+    <span class="title">首頁</span>
+  </a>
+  <a href="A01-claude-是什麼.html" class="next">
+    <span class="label">下一章 →</span>
+    <span class="title">Chapter 1 · Claude 是什麼</span>
+  </a>
+</div>
+
+</main>
+</div>
+</body>
+</html>

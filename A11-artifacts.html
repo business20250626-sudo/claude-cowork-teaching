@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter 11 · Artifacts — Cowork 教學</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+<div class="site">
+
+<aside class="sidebar">
+  <a class="sidebar-brand" href="index.html">
+    Cowork 教學
+    <small>給人資同事的 6 小時旅程</small>
+  </a>
+
+  <div class="sidebar-section">
+    <div class="sidebar-heading">開始</div>
+    <a class="sidebar-link" href="index.html">首頁</a>
+    <a class="sidebar-link" href="序章.html">序章：終點預覽</a>
+  </div>
+
+  <div class="sidebar-section">
+    <div class="sidebar-heading">基本功 · Chapter</div>
+    <a class="sidebar-link" href="A01-claude-是什麼.html"><span class="num">1</span>Claude 是什麼</a>
+    <a class="sidebar-link" href="A02-安裝設定.html"><span class="num">2</span>安裝設定</a>
+    <a class="sidebar-link" href="A03-prompt-基本功.html"><span class="num">3</span>Prompt 基本功</a>
+    <a class="sidebar-link" href="A04-上下文與檔案.html"><span class="num">4</span>上下文與檔案</a>
+    <a class="sidebar-link" href="A05-claude-md.html"><span class="num">5</span>CLAUDE.md</a>
+    <a class="sidebar-link" href="A06-skills.html"><span class="num">6</span>Skills</a>
+    <a class="sidebar-link" href="A07-connector.html"><span class="num">7</span>Connector</a>
+    <a class="sidebar-link" href="A08-json-設定檔.html"><span class="num">8</span>JSON 設定檔</a>
+    <a class="sidebar-link" href="A09-claude-in-chrome.html"><span class="num">9</span>Claude in Chrome</a>
+    <a class="sidebar-link" href="A10-隱私與不可逆.html"><span class="num">10</span>隱私與不可逆</a>
+    <a class="sidebar-link active" href="A11-artifacts.html"><span class="num">11</span>Artifacts</a>
+    <a class="sidebar-link" href="A12-排程.html"><span class="num">12</span>排程</a>
+    <a class="sidebar-link" href="A13-驗證程式.html"><span class="num">13</span>怎麼驗證 Claude 做的事</a>
+  </div>
+
+  <div class="sidebar-section">
+    <div class="sidebar-heading">進階補充</div>
+    <a class="sidebar-link" href="subagent.html">Sub-agent</a>
+  </div>
+  <div class="sidebar-section">
+    <div class="sidebar-heading">回家作業</div>
+    <a class="sidebar-link" href="homework-出缺勤練習.html">出缺勤紀錄練習</a>
+  </div>
+</aside>
+
+<main class="main">
+
+<h1>
+  <span class="chapter-label">Chapter 11 · 基本功</span>
+  Artifacts — 活的工作頁面
+</h1>
+
+<p style="color:#7F8C8D;">⏱ 預估 6 分鐘讀完，加上小練習共 15 分鐘</p>
+
+<div class="box box-concept">
+  <div class="box-title">💡 一句話講完</div>
+  <p>Artifact 是<strong>一張會自己更新</strong>的網頁。你不用每次重新問 Claude 拿最新資料 — 重新打開 Artifact 就會自動拉。適合每天 / 每週要看的儀表板。</p>
+</div>
+
+<h2>跟「下載一份 Excel」差在哪？</h2>
+
+<table>
+  <tr>
+    <th></th>
+    <th>下載 Excel（一次性）</th>
+    <th>做成 Artifact（活的）</th>
+  </tr>
+  <tr>
+    <td>什麼時候的資料</td>
+    <td>你產出當下那一刻的快照</td>
+    <td>每次打開都會重新抓最新</td>
+  </tr>
+  <tr>
+    <td>明天再看</td>
+    <td>還是昨天的</td>
+    <td>是今天的</td>
+  </tr>
+  <tr>
+    <td>適合的場景</td>
+    <td>歸檔、給別人、要寄信附件</td>
+    <td>每天/每週要看的儀表板</td>
+  </tr>
+  <tr>
+    <td>怎麼打開</td>
+    <td>檔案總管雙擊</td>
+    <td>Claude 左側欄「Artifacts」清單</td>
+  </tr>
+</table>
+
+<h2>Artifact 適合哪些 HR 場景</h2>
+
+<ul>
+  <li><strong>當月出勤儀表板</strong>：每人請假時數、假別分布、疑慮筆數 — 每天打開都會更新（伏筆：Practice 7 結束你就能做這個）</li>
+  <li><strong>新人到職追蹤</strong>：本季所有新人的試用期進度、文件齊全狀況</li>
+  <li><strong>離職交接儀表板</strong>：誰的交接還沒完成、卡在哪一步</li>
+  <li><strong>本月生日 / 紀念日</strong>：今天到月底還有哪些壽星要關心</li>
+  <li><strong>排班行事曆</strong>：本週誰在公司、誰請假、誰外出</li>
+</ul>
+
+<h2>Artifact 長什麼樣？</h2>
+
+<p>Artifact 是一個 HTML 頁面，包含：</p>
+
+<ul>
+  <li><strong>視覺呈現</strong>：標題、數字、圖表、表格 — 設計過的版面</li>
+  <li><strong>資料拉取</strong>：背後有程式碼，每次開都從你的檔案 / 連接器拉新資料</li>
+  <li><strong>互動</strong>：可以加篩選、排序、搜尋（Claude 會自動幫你寫）</li>
+</ul>
+
+<p>你<strong>不用會寫</strong>。對 Claude 講「我想要一個 XXX 儀表板，每天打開能看到 YYY」，它會做完整給你，存到你的 Artifacts 清單。</p>
+
+<div class="box box-warning">
+  <div class="box-title">⚠️ Artifact ≠ 真的網站</div>
+  <p>Artifact 是在<strong>你的 Claude App 裡</strong>跑的，不是公開網站。你能看，同事打不開（除非他也用 Claude 並有同樣的資料）。要分享給同事，產出 Excel 或 PDF 比較合適。</p>
+</div>
+
+<hr>
+
+<div class="box box-exercise">
+  <div class="box-title">🛠 小練習：做一個「本月剩餘工作日」Artifact</div>
+  <p>用最簡單的場景體驗 Artifact 怎麼自動更新。</p>
+
+  <h4>步驟</h4>
+  <ol>
+    <li>對話框貼這段：</li>
+  </ol>
+
+  <div class="prompt">
+    <p>請做一個 Artifact，叫「本月剩餘工作日」。</p>
+    <p>內容顯示：<br>
+    1. 大字顯示「本月剩餘工作日：X 天」（X 自動算）<br>
+    2. 下面列出本月剩餘的每個工作日（YYYY-MM-DD + 星期幾）<br>
+    3. 國定假日跟週末不算工作日，可以參考剛剛做出來的工作日JSON檔</p>
+    <p>視覺風格：簡潔、深藍底、白字大數字。<br>
+    每次打開要重新計算（不要 hard-code 今天日期）。</p>
+  </div>
+
+  <h4>預期</h4>
+  <ul>
+    <li>Claude 會做出一個 HTML Artifact</li>
+    <li>顯示在你的 Artifacts 清單裡（左側欄找）</li>
+    <li>點開看到「本月剩餘工作日：3 天」這種大字</li>
+    <li><strong>明天再點開</strong>，會自動變成「2 天」 — 因為它每次開都重算</li>
+  </ul>
+  
+  <p>感覺一下 — 你能用<strong>純自然語言</strong>逐步調整這個「活的頁面」，不用懂 HTML/CSS/JS。</p>
+</div>
+
+<div class="box box-check">
+  <div class="box-title">✅ 走完 Chapter 11 你要能...</div>
+  <ul>
+    <li>說出 Artifact 跟「下載一份 Excel」的核心差別 — 活的 vs 一次性</li>
+    <li>說出至少 2 個 HR 適合用 Artifact 的場景</li>
+    <li>知道 Artifact 不是公開網站，只有你自己（用 Claude）能打開</li>
+    <li>能用自然語言描述「我要一個能 XXX 的 Artifact」請 Claude 幫你做</li>
+  </ul>
+</div>
+
+<div class="page-nav">
+  <a href="A10-隱私與不可逆.html">
+    <span class="label">← 上一章</span>
+    <span class="title">Chapter 10 · 隱私與不可逆</span>
+  </a>
+  <a href="A12-排程.html" class="next">
+    <span class="label">下一章 →</span>
+    <span class="title">Chapter 12 · 排程</span>
+  </a>
+</div>
+
+</main>
+</div>
+</body>
+</html>
