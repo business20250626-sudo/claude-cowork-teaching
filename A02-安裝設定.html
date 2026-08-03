@@ -3,51 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Chapter 2 · 安裝設定 — Cowork 教學</title>
+  <title>Chapter 2 · 安裝及基礎介面介紹 — Cowork 教學</title>
   <link rel="stylesheet" href="styles.css">
   <script src="script.js" defer></script>
 </head>
 <body>
 <div class="site">
 
-<aside class="sidebar">
-  <a class="sidebar-brand" href="index.html">
-    Cowork 教學
-    <small>給人資同事的 6 小時旅程</small>
-  </a>
-
-  <div class="sidebar-section">
-    <div class="sidebar-heading">開始</div>
-    <a class="sidebar-link" href="index.html">首頁</a>
-    <a class="sidebar-link" href="序章.html">序章：終點預覽</a>
-  </div>
-
-  <div class="sidebar-section">
-    <div class="sidebar-heading">基本功 · Chapter</div>
-    <a class="sidebar-link" href="A01-claude-是什麼.html"><span class="num">1</span>Claude 是什麼</a>
-    <a class="sidebar-link active" href="A02-安裝設定.html"><span class="num">2</span>安裝設定</a>
-    <a class="sidebar-link" href="A03-prompt-基本功.html"><span class="num">3</span>Prompt 基本功</a>
-    <a class="sidebar-link" href="A04-上下文與檔案.html"><span class="num">4</span>上下文與檔案</a>
-    <a class="sidebar-link" href="A05-claude-md.html"><span class="num">5</span>CLAUDE.md</a>
-    <a class="sidebar-link" href="A06-skills.html"><span class="num">6</span>Skills</a>
-    <a class="sidebar-link" href="A07-connector.html"><span class="num">7</span>Connector</a>
-    <a class="sidebar-link" href="A08-json-設定檔.html"><span class="num">8</span>JSON 設定檔</a>
-    <a class="sidebar-link" href="A09-claude-in-chrome.html"><span class="num">9</span>Claude in Chrome</a>
-    <a class="sidebar-link" href="A10-隱私與不可逆.html"><span class="num">10</span>隱私與不可逆</a>
-    <a class="sidebar-link" href="A11-artifacts.html"><span class="num">11</span>Artifacts</a>
-    <a class="sidebar-link" href="A12-排程.html"><span class="num">12</span>排程</a>
-    <a class="sidebar-link" href="A13-驗證程式.html"><span class="num">13</span>怎麼驗證 Claude 做的事</a>
-  </div>
-
-  <div class="sidebar-section">
-    <div class="sidebar-heading">進階補充</div>
-    <a class="sidebar-link" href="subagent.html">Sub-agent</a>
-  </div>
-  <div class="sidebar-section">
-    <div class="sidebar-heading">回家作業</div>
-    <a class="sidebar-link" href="homework-出缺勤練習.html">出缺勤紀錄練習</a>
-  </div>
-</aside>
+<aside class="sidebar" data-sidebar></aside>
 
 <main class="main">
 
@@ -98,14 +61,9 @@
   <li><strong>用 Email 註冊</strong>（如果你不想用 Google）</li>
 </ul>
 
-<div class="box box-warning">
-  <div class="box-title">⚠️ 用哪個 email？</div>
-  <p>如果公司有發給你工作用的 email，用工作 email 註冊。如果只是個人練習，用個人 email 也行。<strong>注意：用 Claude 看你電腦的檔案時，這個帳號就是 Claude 的「身分」</strong> — 換句話說，公司資料就用公司帳號處理，比較好管。</p>
-</div>
-
 <h2>步驟 4：打開 Cowork 模式</h2>
 
-<p>登入後預設是<strong>一般聊天模式</strong>，跟網頁版 Claude.ai 沒兩樣。你要手動點到 Cowork。</p>
+<p>介面分成Home跟Code,點擊Home之後就可以選擇要Chat或者是Cowork</p>
 
 <div class="screenshot"><img src="img/cowork畫面.png" height="1356" width="1284"/></div>
 
@@ -121,59 +79,55 @@
   <li><strong>右側</strong>：執行清單、工作目錄等等</li>
 </ul>
 
-<h2>步驟 6：連接你的「人資」資料夾</h2>
+<h2>步驟 6：連接你的「目標」資料夾</h2>
 
-<p>這是<strong>整份教學最重要的一步</strong>。連好之後 Claude 才看得到你電腦上的東西。</p>
+<p>這是<strong>整份教學最重要的一步</strong>。連好之後 Claude 才看得到你電腦上指定的資料夾下的東西。</p>
+
+<div class="screenshot"><img src="img/目標資料夾.png" height="1356" width="1284"/></div>
 
 <ol>
-  <li>在 Claude App 右上角（或左側欄），找到「<strong>連接資料夾</strong>」按鈕（icon 可能是資料夾圖示）</li>
-  <li>跳出檔案瀏覽器，選你桌面的「<strong>人資</strong>」資料夾</li>
-  <li>按「允許」/「Open」</li>
+  <li>點擊Project or folder</li>
+  <li>跳出檔案瀏覽器，選擇你想要操作的任意資料夾</li>
 </ol>
 
-<p>連好之後，左側會出現「人資」這個資料夾名稱，代表 Claude 現在能看到它。</p>
-  <p>可以直接問人資資料夾的內部資訊，也可以測試沒有允許的資料夾是否能看到。</p>
+<div class="screenshot"><img src="img/資料夾連接成功.png" height="1356" width="1284"/></div>
 
+<p>當你看到選擇的資料夾出現時,就代表連接成功囉。</p>
 
 <div class="box box-warning">
   <div class="box-title">⚠️ 第一次讀檔會跳權限對話框</div>
   <p>Claude 第一次想讀某個檔案時，Mac/Windows 會跳一個系統權限對話框問你「Claude 想存取這個資料夾」。<strong>點「允許」</strong>。這是作業系統的安全設計 — 你沒給的資料夾它真的看不到。</p>
 </div>
 
-<h2>步驟 7：確認一切正常</h2>
-
-<p>對話框輸入這句測試：</p>
-
-<div class="prompt">
-  <p>哈囉，我剛連好「人資」資料夾，請你列出資料夾裡有什麼。</p>
-</div>
-
-<p>如果 Claude 能回答「有 .attendance-skill、出勤、教學...」之類的內容，代表成功了。</p>
-
-<p>如果它說「我看不到那個資料夾」或類似錯誤，回去步驟 6 重新檢查。</p>
-
 <hr>
 
 <div class="box box-exercise">
-  <div class="box-title">🛠 小練習：請 Claude 介紹你的「人資」資料夾</div>
-  <p>這個練習主要驗證你的環境設好了，順便讓 Claude 「自我介紹」一下你接下來要打交道的檔案。</p>
+  <div class="box-title">🛠 小練習：請 Claude 介紹你的資料夾</div>
+  <p>這個練習主要驗證你的環境設好了，順便讓 Claude 「自我介紹」一下你接下來要打交道的檔案。<strong>請點下方你所屬單位的分頁</strong>，照著自己那份做。</p>
 
-  <h4>步驟</h4>
-  <ol>
-    <li>確認 Cowork 模式打開、「人資」資料夾已連接</li>
-    <li>對話框貼這段：</li>
-  </ol>
+  <div class="tabs">
+    <div class="tab-nav">
+      <button class="tab-btn active" data-tab="hr">人資</button>
+      <button class="tab-btn" data-tab="mkt">行銷</button>
+      <button class="tab-btn" data-tab="biz">商務</button>
+    </div>
 
-  <div class="prompt">
-    <p>我剛剛把桌面上的「人資」資料夾連接給你。請你做兩件事：</p>
-    <p>1. 列出資料夾裡有哪些檔案和子資料夾（包含隱藏資料夾，例如 . 開頭的）<br>
-    2. 對每個檔案/資料夾，用一句話解釋它的用途</p>
-    <p>如果有看不懂的，老實說「不確定」就好，不要猜。</p>
-  </div>
+    <!-- 人資 -->
+    <div class="tab-panel active" data-tab="hr">
+      <h4>步驟</h4>
+      <ol>
+        <li>確認 Cowork 模式打開、「人資」資料夾已連接</li>
+        <li>對話框貼這段：</li>
+      </ol>
 
-  <p>3. 看 Claude 怎麼回答。預期會看到類似這樣：</p>
+      <div class="prompt">
+        <p>1. 列出資料夾裡有哪些檔案和子資料夾（包含隱藏資料夾，例如 . 開頭的）<br>
+        2. 對每個檔案/資料夾，用一句話解釋它的用途</p>
+      </div>
 
-  <pre><code>「人資」資料夾內容：
+      <p>3. 看 Claude 怎麼回答。預期會看到類似這樣：</p>
+
+      <pre><code>「人資」資料夾內容：
 
 📂 .attendance-skill/    — 一個 Claude Skill, 看起來是處理 Discord 出勤訊息的工具
    ├─ SKILL.md           — Skill 的執行說明
@@ -192,12 +146,112 @@
    ├─ index.html
    ├─ ...</code></pre>
 
-  <h4>練習目的</h4>
-  <ul>
-    <li>確認 Claude 真的能「看到」你電腦的檔案 ← 這是 Cowork 模式跟 ChatGPT 最大的差別</li>
-    <li>讓 Claude 用<strong>你看得懂的方式</strong>介紹這個資料夾 — 它會做摘要、會用 emoji、會分組</li>
-    <li>偷偷瞄一眼後面 Practice 你會建出來的東西 — 那個 <code>.attendance-skill</code> 就是 chris 的 production 版，你的 Practice 會建一個類似的 <code>.attendance-skill-練習</code></li>
-  </ul>
+
+    </div>
+
+    <!-- 行銷 -->
+    <div class="tab-panel" data-tab="mkt">
+      <h4>步驟</h4>
+      <ol>
+        <li>確認 Cowork 模式打開、「video-pipeline」資料夾已連接</li>
+        <li>對話框貼這段：</li>
+      </ol>
+
+      <div class="prompt">
+        <p>介紹一下內容</p>
+      </div>
+      <p>3. 回答大概如下,會介紹指定資料夾的內容。</p>
+
+<pre><code>這是一個 AI 影片製作管線的 Claude Code plugin,叫 video-pipeline(v0.1.0,作者 Chris)。核心是把「從一個念頭到成片段落」拆成四個依序執行的階段,每個階段是一個 skill,前一階段的產出就是下一階段的輸入。
+
+四階段流程
+
+┌──────┬─────────────────────────┬─────────────────────────────────────────────────────────────────┬────────────┐
+│ 順序 │          Skill          │                             做什麼                              │ 產出資料夾 │
+├──────┼─────────────────────────┼─────────────────────────────────────────────────────────────────┼────────────┤
+│ 1    │ video-concepting        │ 結構化訪談 → 收斂角色/設定 → 產 3-5 個創意方向(附試吃段子)      │ 發想紀錄/  │
+├──────┼─────────────────────────┼─────────────────────────────────────────────────────────────────┼────────────┤
+│ 2    │ script-generation       │ 以發想紀錄為唯一依據展開劇本、盤點 element 並 @引用             │ 劇本/      │
+├──────┼─────────────────────────┼─────────────────────────────────────────────────────────────────┼────────────┤
+│ 3    │ visual-asset-generation │ 撰寫角色/場景/關鍵幀的生圖 prompt,驗收後註冊 Higgsfield Element │ 圖像生成/  │
+├──────┼─────────────────────────┼─────────────────────────────────────────────────────────────────┼────────────┤
+│ 4    │ storyboard-generation   │ 逐鏡分鏡 → 分段規劃 → 逐段生成影片並驗收                        │ 分鏡/      │
+└──────┴─────────────────────────┴─────────────────────────────────────────────────────────────────┴────────────┘
+
+所有產出都寫進 劇本生成/<製作標題>/ 底下。
+
+觸發與依賴
+
+- 呼叫方式:/video-pipeline:video-concepting 之類的斜線指令,或直接用自然語言觸發。
+- 前置需求:階段 3、4 的生成要透過 Higgsfield MCP(生圖/生影片/上傳素材),需先連該 server 並有額度。
+
+共用檔(reference/)
+
+- refine-loop.md:全管線共用的「不滿意 → 診斷 → 單變因修改」收斂循環。
+- higgsfield-params.md:生圖/生影片的參數預設與任務清單格式。
+
+一句話總結:這是把 AI 影片製作標準化成「發想 → 劇本 → 生圖 → 生片」四步驟的工作流程 plugin,把創意決策留給訪談階段,後面三階段層層引用前面的定稿,確保角色與設定一致。
+
+需要我深入介紹某一個階段的 skill 內容嗎?</code></pre>
+     
+    </div>
+
+    <!-- 商務 -->
+    <div class="tab-panel" data-tab="biz">
+      <h4>步驟</h4>
+      <ol>
+        <li>確認 Cowork 模式打開、「產品數據報告工具」資料夾已連接</li>
+        <li>對話框貼這段：</li>
+      </ol>
+
+      <div class="prompt">
+        <p>介紹一下內容</p>
+      </div>
+
+      <p>3. 回答大概如下,會介紹指定資料夾的內容。</p>
+      <pre><code>這個資料夾是 ATG Games 的產品數據報告工具,核心用途是每月/每週把風控後台的遊戲營運數據,產出成一套 PDF 報告 + PPT 簡報 + Google 試算表監控表。整理如下:
+
+目錄結構
+
+┌────────────────────────┬────────────────────────────────────────────────┐
+│         資料夾         │                      內容                      │
+├────────────────────────┼────────────────────────────────────────────────┤
+│ 技能與文件/            │ 兩份 skill(工作流程規範),是整個工具的「大腦」  │
+├────────────────────────┼────────────────────────────────────────────────┤
+│ 製作流程檔案/          │ 實際跑報告的 Python/Node 建置腳本 + 字型       │
+├────────────────────────┼────────────────────────────────────────────────┤
+│ 報告存檔/              │ 產出成品(目前有 2026-06 六月)                  │
+├────────────────────────┼────────────────────────────────────────────────┤
+│ 圖片/                  │ 圖表與 QA 截圖                                 │
+├────────────────────────┼────────────────────────────────────────────────┤
+│ .claude/agents/        │ 兩個自動化 agent(monthly-report、am-tool-sync) │
+├────────────────────────┼────────────────────────────────────────────────┤
+│ 使用指南_交接說明.html │ 交接文件                                       │
+└────────────────────────┴────────────────────────────────────────────────┘
+
+兩大工作流程(skill)
+
+1. atg-monthly-report(月報)
+每月從風控後台擷取 z0/z1/z2 三環境數據 → 用後台官方幣值換算台幣 → 產出固定 5 份成品:
+- 三份環境詳細報告 PDF(z0/z1/z2)
+- 一份管理層總報告 PDF
+- 一份深色品牌月會簡報 PPTX
+
+還包含一個「六人顧問團」評議機制(PM/機率工程師/營運長/資料分析師/遊戲長/商務長),定稿後出具建議與會議紀錄。
+
+2. atg-weekly-rtp-monitor(週監控)
+每週一抓上週(週一至週日)數據,整批貼進「AM管理工具」Google 試算表的「每週盈利RTP監控」「商戶分級總表」分頁。
+
+幾條貫穿全流程的鐵則
+
+- 營運號一律用名稱、絕不用數字 ID
+- 金額一律換算台幣、採後台官方幣值(非市場匯率)
+- 留存率/付費率不提(目前無玩家層級資料)
+- 商戶分級:A=下注前20名、B=21–50名、C=其他
+
+需要我深入介紹哪一塊(例如某個 build 腳本怎麼運作、或某份 reference 的細節)嗎?</code></pre>
+    </div>
+  </div>
 </div>
 
 <div class="box box-check">
@@ -205,7 +259,7 @@
   <ul>
     <li>Claude Desktop App 安裝完成、能登入</li>
     <li>Cowork 模式打開（左側欄看得到 Tasks/Artifacts 等選項）</li>
-    <li>桌面「人資」資料夾已經連接</li>
+    <li>目標資料夾已經連接</li>
     <li>用 prompt 請 Claude 列資料夾內容，它能正確回答</li>
     <li>知道權限對話框跳出來時要按「允許」</li>
   </ul>
@@ -227,9 +281,9 @@
     <span class="label">← 上一章</span>
     <span class="title">Chapter 1 · Claude 是什麼</span>
   </a>
-  <a href="A03-prompt-基本功.html" class="next">
+  <a href="A03-基礎設定.html" class="next">
     <span class="label">下一章 →</span>
-    <span class="title">Chapter 3 · Prompt 基本功</span>
+    <span class="title">Chapter 3 · 基礎設定</span>
   </a>
 </div>
 

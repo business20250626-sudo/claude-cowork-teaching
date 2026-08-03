@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter 6 · CLAUDE.md — Cowork 教學</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+<div class="site">
+
+<aside class="sidebar" data-sidebar></aside>
+
+<main class="main">
+
+<h1>
+  <span class="chapter-label">Chapter 6 · 基本功</span>
+  CLAUDE.md — 給 Claude 的長期記憶
+</h1>
+
+<p style="color:#7F8C8D;">⏱ 預估 6 分鐘讀完，加上小練習共 15 分鐘</p>
+
+<div class="box box-concept">
+  <div class="box-title">💡 一句話講完</div>
+  <p>CLAUDE.md 是<strong>一個純文字檔</strong>，Claude 每次對話自動讀。把你的角色、偏好、守則寫進去，<strong>不用每次重新講「我是 HR」「請列計畫」</strong>。</p>
+</div>
+
+  <div class="box box-concept">
+  <div class="box-title">💡 什麼是md檔</div>
+  <p>.md 檔就是「Markdown 檔案」的簡稱。 它本質上就是一個純文字檔案（就像 .txt 檔），但它最厲害的地方在於：你可以用一些非常直覺的「符號」（例如 #、*、-）來做排版。</p>
+</div>
+
+
+<p>Chapter 4 提到，Claude 在一次對話內記得整個脈絡，<strong>但開新對話就忘了</strong>。問題是：</p>
+
+<ul>
+  <li>每次對話開頭都要說「我是 HR」、「公司是 X」、「請用台灣繁中」、「敏感資料用代號」⋯</li>
+  <li>同事用同一台電腦，每次問 Claude 都要重新自我介紹</li>
+  <li>常常忘記講某個重要設定，Claude 就會做錯</li>
+</ul>
+
+<p><strong>CLAUDE.md 就是解法</strong>。寫一次，永遠生效。</p>
+
+<h2>CLAUDE.md 怎麼運作</h2>
+
+<ol>
+  <li>你建一個叫 <code>CLAUDE.md</code> 的純文字檔（markdown 格式，用記事本就能寫）</li>
+  <li>放在 Claude 看得到的位置（下面講）</li>
+  <li>每次 Claude 開新對話，<strong>自動把它讀進去</strong>當作上下文一部分</li>
+  <li>所以對話一開始 Claude 就「知道」你的偏好</li>
+</ol>
+
+<h2>放哪裡？兩個層級</h2>
+
+<table>
+  <tr>
+    <th>位置</th>
+    <th>什麼時候生效</th>
+    <th>適合放什麼</th>
+  </tr>
+  <tr>
+    <td><code>Global instructions</code><br>（個人全域）</td>
+    <td>所有對話都讀</td>
+    <td>你的身份、語言偏好、安全守則、常用工具</td>
+  </tr>
+  <tr>
+    <td>連接資料夾或專案下的 <code>CLAUDE.md</code><br></td>
+    <td>使用該資料夾時讀</td>
+    <td>專案專屬規則</td>
+  </tr>
+</table>
+
+<p>兩個可以同時存在 — Claude 會兩個都讀，專案級的 CLAUDE.md 覆蓋（或補充）全域的。</p>
+
+<h2>CLAUDE.md內容可以怎麼產生</h2>
+
+<p>因為全域的已經在Global instructions設定過了,這邊是針對專案或資料夾內容產生CLAUDE.md,輸入/init後claude會掃描專案內容後生成CLAUDE.md,若無內容則不會產生。</p>
+<div class="prompt">
+        <p>/init</p>
+      </div>
+
+<div class="box box-warning">
+  <div class="box-title">⚠️ CLAUDE.md 別寫太肥</div>
+  <p>CLAUDE.md 每次都會佔上下文額度。<strong>越長 Claude 越難記重點</strong>。控制在一頁以內（約 300 字 / 50 行內）最有效。</p>
+  <p>原則：</p>
+  <ul>
+    <li>只寫<strong>每次都受用</strong>的東西，一次性的別寫</li>
+    <li>具體 > 抽象（「員工真名用代號」 > 「注意隱私」）</li>
+    <li>定期回去刪掉用不到的條目</li>
+  </ul>
+</div>
+
+<hr>
+
+
+<div class="box box-check">
+  <div class="box-title">✅ 走完 Chapter 5 你要能...</div>
+  <ul>
+    <li>說出 CLAUDE.md 是什麼（給 Claude 的長期記憶 / 偏好設定）</li>
+    <li>知道兩個放置層級：個人全域 vs 專案資料夾</li>
+    <li>寫完自己的 CLAUDE.md，體驗到「不用每次重新介紹自己」</li>
+  </ul>
+</div>
+
+<div class="page-nav">
+  <a href="A05-上下文與檔案.html">
+    <span class="label">← 上一章</span>
+    <span class="title">Chapter 5 · 上下文與檔案</span>
+  </a>
+  <a href="A07-skills.html" class="next">
+    <span class="label">下一章 →</span>
+    <span class="title">Chapter 7 · Skills</span>
+  </a>
+</div>
+
+</main>
+</div>
+</body>
+</html>

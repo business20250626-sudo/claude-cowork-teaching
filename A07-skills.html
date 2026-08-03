@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter 7 · Skills — Cowork 教學</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+<div class="site">
+
+<aside class="sidebar" data-sidebar></aside>
+
+<main class="main">
+
+<h1>
+  <span class="chapter-label">Chapter 7 · 基本功</span>
+  Skills — Claude 的「外掛工具包」
+</h1>
+
+<p style="color:#7F8C8D;">⏱ 預估 8 分鐘讀完，加上小練習共 20 分鐘</p>
+
+<div class="box box-concept">
+  <div class="box-title">💡 一句話講完</div>
+  <p>Skills 是 Claude 的「外掛工具包」。裝了 xlsx Skill，它就會做 Excel；裝了 docx Skill，它就會寫 Word。你不用記指令 — Claude 看你的需求<strong>自動挑對的 Skill 用</strong>。</p>
+</div>
+
+<h2>Skills 是什麼</h2>
+
+<p>把 Claude 想像成一個聰明＝的新同事。但他不會知道你一些常做的事情有哪些。</p>
+
+<p>把常做的事情需要哪些流程,使用什麼方法、工作變成skill讓claude便於理解,且可以重複標準化的執行相同的任務</p>
+
+<p>每個 Skill 通常包含：</p>
+
+<ul>
+  <li>name: skill本身的名字,可用於主動呼叫</li>
+  <li>description: 關於這個skill的描述,當聊天內容提到時會自動使用</li>
+</ul>
+
+<h2>Cowork 內建的 Skills</h2>
+
+<p>你不用裝，這些開箱即用：</p>
+
+<table>
+  <tr>
+    <th>Skill</th>
+    <th>做什麼</th>
+    <th>你說什麼會觸發</th>
+  </tr>
+  <tr>
+    <td><strong>docx</strong></td>
+    <td>產 Word 檔（.docx）</td>
+    <td>「寫一份報告」、「做一份通知信」、「整理成 Word」</td>
+  </tr>
+  <tr>
+    <td><strong>xlsx</strong></td>
+    <td>產 Excel 檔（.xlsx）</td>
+    <td>「整理成表格」、「做 Excel」、「轉成試算表」</td>
+  </tr>
+  <tr>
+    <td><strong>pptx</strong></td>
+    <td>產 PowerPoint 簡報</td>
+    <td>「做一份簡報」、「轉成 ppt」</td>
+  </tr>
+  <tr>
+    <td><strong>pdf</strong></td>
+    <td>讀 PDF / 產 PDF</td>
+    <td>「分析這份 PDF」、「轉成 PDF」</td>
+  </tr>
+  <tr>
+    <td><strong>schedule</strong></td>
+    <td>設排程任務</td>
+    <td>「每天早上提醒我...」、「每月 15 號自動跑...」</td>
+  </tr>
+</table>
+
+<p>你<strong>不需要記指令</strong>。Claude 看到你描述的需求，會自動挑對的 Skill 用。</p>
+
+
+
+<p><strong>重點：理解「Skill 是一個 Claude 看得懂的工作流程包」。</strong></p>
+
+<div class="box box-warning">
+  <div class="box-title">⚠️ Skill 的安全性</div>
+  <p>Skills 會在你電腦上跑程式。內建的 Skills 是 Anthropic 寫的、安全。但<strong>從別人那邊拿到的 Skill 要小心</strong> — 它有能力讀寫你的檔案、跑指令。</p>
+  <p>遵守：只裝你信任來源（你公司工程師寫的、官方 marketplace 上的）的 Skill。同事傳給你的「神奇 Skill」要先請工程師看過再用。</p>
+</div>
+
+<hr>
+
+<h2>如何新增skill</h2>
+
+<ol>
+  <li>點擊＋ -> Skills -> Manage skills</li>
+  <div class="screenshot"><img src="img/skill-1.png" height="1356" width="1284"/></div>
+  <li>底下會看到已經安裝的skill,右上角的Browse可以去看別人寫好的skill, Add則是可以自己新增skill</li>
+  <div class="screenshot"><img src="img/skill-2.png" height="1356" width="1284"/></div>
+  <li>直接點擊喜歡的skill可以查看內容</li>
+  <div class="screenshot"><img src="img/skill-3.png" height="1356" width="1284"/></div>
+  <li>新增分成四個方法<br>
+      a. create with claude -> 直接到claude頁面描述請他幫忙建立<br>
+      b. write skill instructions -> 以填空方式建立<br>
+      c. upload a skill -> 將別人寫好的直接上傳<br>
+      d. record your screen -> 根據螢幕操作幫忙建立
+  </li>
+  <div class="screenshot"><img src="img/skill-4.png" height="1356" width="1284"/></div>
+</ol>
+
+
+<h2>寫skill的重點</h2>
+<p>可以提供達成目標、輸入內容、輸出格式,讓claude幫你去思考完整流程,再根據他寫的內容做調整,如果很清楚流程有哪些,也可以直接自己寫</p>
+
+
+
+
+<div class="box box-exercise">
+  <div class="box-title">🛠 小練習：用兩個 Skill 做兩份檔</div>
+  <p>體驗 xlsx + docx Skill 自動觸發，同一個對話內連續做兩件事。<strong>點你所屬單位的分頁</strong>，照著做：</p>
+
+  <div class="tabs">
+    <div class="tab-nav">
+      <button class="tab-btn active" data-tab="hr">人資</button>
+      <button class="tab-btn" data-tab="biz">商務</button>
+      <button class="tab-btn" data-tab="mkt">行銷</button>
+    </div>
+
+    <!-- 人資 -->
+    <div class="tab-panel active" data-tab="hr">
+      <div class="prompt">
+        <p>請根據員工資料.pdf做一份 Excel，檔名叫「6月壽星」，存到「人資」資料夾。</p>
+        <p>欄位：姓名、部門、生日。<br>
+        找出6月生日的員工。<br>
+        第一列要有標題、加底色，欄寬適中。</p>
+      </div>
+      <p>等 Claude 回覆，預期它會：</p>
+      <ol>
+        <li>自動觸發 xlsx Skill（你會看到對應的工具呼叫）</li>
+        <li>產出 <code>6月壽星.xlsx</code> 到「人資」資料夾</li>
+        <li>跟你回報「做好了」</li>
+      </ol>
+
+      <h4>步驟 2：請 Claude 寫一封歡迎信 Word 檔</h4>
+      <p><strong>同一個對話延續</strong>，繼續貼：</p>
+      <div class="prompt">
+        <p>基於剛剛那份壽星名單，再寫一份 Word 檔。</p>
+        <p>內容是一封「6 月壽星生日會邀請信」<br>
+        語氣輕鬆親切、200 字內、不要太正式。<br>
+        請存成「6月壽星-邀請信.docx」放到同一個資料夾。</p>
+      </div>
+      <p>預期：Claude 自動切換到 docx Skill，產出 <code>6月壽星-邀請信.docx</code>，而且<strong>真的引用剛剛那些壽星的姓名</strong>（記得上下文，Chapter 4 講的）。</p>
+    </div>
+
+    <!-- 商務 -->
+    <div class="tab-panel" data-tab="biz">
+      <div class="prompt">
+        <p>我要抓取昨天的營運資料<br>
+        資料抓取方式為call api<br>
+        篩選條件有 xxxxxx、xxx、xx<br>
+        最終輸出到xlsx,輸出欄位有a,b,c,d</p>
+      </div>
+    </div>
+
+    <!-- 行銷 -->
+    <div class="tab-panel" data-tab="mkt">
+      <div class="prompt">
+        <p>建立一個write-brand的skill,
+主要是在做品牌風格寫作,請參考https://atg-games.com/zh-tw/news-articles?type=all編寫後續的相關文章
+輸入內容會有相關企劃書
+輸出內容為一個docx
+</p>
+      </div>
+      <p>那claude會根據你提供的東西做一些反問後才撰寫內容</p>
+<details class="collapsible">
+<summary>▸ 展開查看完整 Skill 內容範例</summary>
+<pre><code>以 ATG Games（Agile Titan Games，ATG 電子）官網「新聞 & 文章」的品牌風格撰寫文章。輸入是一份文章企劃書（任何格式：文字、docx、pdf），輸出是一份 .docx 成稿。
+品牌背景（寫作時的既定事實）
+	•	ATG Games 是原創老虎機（Slot）遊戲開發商，B2B iGaming solution provider，讀者是全球遊戲/平台運營商與業內人士。
+	•	代表作：《戰神賽特》(Storm of Seth) 系列（被稱「Slot之光」、「紅遍全台」）、《戰神賽特 2：覺醒之力》、《古神巴風特》(Elder God Baphomet)、《虎小妹》、《赤三國》。
+	•	核心品牌立場：原創。慣用敘事「我們一再被模仿卻從未被超越」「優秀的原創不怕模仿，真正的創新永遠領先一步」，強調「原創設計」與「公平數值」。
+	•	官網：https://atg-games.com/zh-tw ；聯絡：Telegram https://t.me/atgbusiness 、email service@atg-games.com
+工作流程（嚴格依序）
+	1	讀企劃書：讀取使用者提供的企劃書，萃取：文章類型、遊戲/事件名稱、核心賣點、玩法機制或活動細節、日期地點、CTA 需求。資訊不足處直接問使用者，不要腦補（尤其是數值：倍數、盤面規格、購買功能價格、展位號碼、日期）。
+	2	出大綱：先產出「標題（1 主推 + 2 備選）＋分節大綱（各節標題與一句話內容）」給使用者確認。未經確認不得成稿。
+	3	成稿：確認後撰寫全文（繁體中文、台灣用語）。
+	4	輸出 docx：使用 docx skill 產出檔案，存到使用者的資料夾並以 present_files 呈現。
+文章類型與結構
+類型 A：遊戲發佈（新遊戲上線）
+長度約 700–900 字。結構：
+	1	導言段（100–150 字）：一段式概述，點出「繼〇〇之後推出新作《遊戲名》（英文名）」＋本作定位（主題美學 × 機制創新）。這段要能直接當 meta description 用。
+	2	世界觀/主題段：H2 標題含遊戲名，用 1–3 句短文帶入遊戲情境與氛圍。
+	3	核心玩法解析：H2 如「核心玩法解析－〇〇機制」。用「特點名： 說明」的條列格式，每點一行，具體寫出盤面規格（如 6x5、5x5）、觸發條件、倍數機制。
+	4	獨家特點/新功能：H2，同樣條列格式，突出與前作或市場的差異。
+	5	購買功能（如企劃書有）：列出各購買路徑，格式「名稱 (倍數x)： 效果」。
+	6	收尾：品牌宣言 1–2 句（原創敘事）＋粗體金句＋CTA。
+類型 B：最新消息（展會、活動、贊助、里程碑）
+長度約 400–600 字。結構：
+	1	導言段：日期＋事件＋地點＋「這不僅是…更展現了…」句式，帶出戰略意義。
+	2	活動細節：H3/H2 標題可嵌地點或亮點（如「進駐頂級遊戲殿堂：〇〇」），寫清楚日期、場地、展位號碼、展出內容（通常主打《戰神賽特》系列）。
+	3	品牌亮點：贊助/佈置/廣告等視覺露出，強調「第一眼」「震撼」「擄獲目光」。
+	4	誠摯邀約收尾：H2 如「誠摯邀約：與我們共同見證〇〇」或「攜手 ATG Games，共創〇〇商機」＋CTA。
+標題公式
+氣勢短語＋！＋ATG Games/ATG電子＋《作品名》＋動詞片語
+實例參考：
+	•	「原創神話再啟！ATG電子《戰神賽特 2：覺醒之力》正式上線，引爆黃金神殿」
+	•	「戰神賽特原創團隊 ATG Games 再推暗黑巔峰巨作！《古神巴風特》震撼上線」
+	•	「ATG Games 強勢登陸 SiGMA Asia 2026，閃耀馬尼拉，展位 2667 誠邀親臨！」
+	•	「ATG Games新作二次元獸娘 Slot《虎小妹》元氣上線，引爆 6x5 全盤消除狂潮」
+要點：含具體數字或機制詞（6x5、展位號）更好；動詞用「上線／登陸／亮相／引爆／震撼」。
+語言與風格規則
+	•	繁體中文、台灣慣用語；遊戲名用《》並在首次出現時附英文原名括注，如《戰神賽特》(Storm of Seth)。
+	•	語氣：自信、有氣勢、行銷導向但資訊具體。多用四字節奏詞：強勢登陸、震撼上線、全面升級、大膽創新、深耕國際、跨足國際、領航全球。
+	•	高頻詞彙庫：原創、爆分、爽感、高倍數、視覺張力、沉浸式、指標性作品、史詩級、黏著力、策略感、擄獲目光、雄心壯志。
+	•	機制描述要精確：盤面規格、觸發符號數、倍數、回合數都寫實際數字，來源只能是企劃書。
+	•	關鍵詞句用 粗體 強調；重點機制與購買功能用條列。
+	•	每段 2–4 句，段落短、節奏快。標題層級：文章標題之下用 H2 分節。
+	•	適度嵌入連結：官網、遊戲頁（https://atg-games.com/zh-tw/games/slot/&lt;slug&gt;）、Telegram、活動官網。
+	•	結尾 CTA 固定句式：
+	•	遊戲發佈：「與我們聯繫： 或是電子郵件至 service@atg-games.com」
+	•	展會消息：「歡迎電子郵件至 service@atg-games.com 預約在〇〇展位會面。」
+	•	禁止：不寫「真實金錢賭博」相關承諾或贏錢保證；不捏造企劃書沒有的數值、日期、獎項；不用簡體用語。
+docx 輸出規格
+	•	檔名：文章標題（可簡化）＋日期，如 虎小妹上線新聞稿_20260710.docx。
+	•	內容只放文章本文：標題（Heading 1）、日期行、各節 Heading 2、內文與條列。不加 SEO 欄位或附加區塊。
+	•	字型建議：中文標楷/微軟正黑或預設中文字型皆可，重點是層級與粗體正確。
+	•	產檔前務必先讀 docx skill（SKILL.md）再操作。
+品質檢查（成稿後自檢）
+	1	標題是否符合公式且含具體亮點？
+	2	導言段可否直接當 meta description（約 100–150 字）？
+	3	所有數值是否都能對回企劃書？
+	4	是否有原創品牌敘事與正確的 CTA 收尾？
+	5	長度是否在該類型範圍內？</code></pre>
+</details>
+    </div>
+  </div>
+
+ 
+</div>
+
+<div class="box box-check">
+  <div class="box-title">✅ 走完 Chapter 6 你要能...</div>
+  <ul>
+    <li>說出 Skill 大概是什麼（給 Claude 的外掛工具包）</li>
+    <li>知道 Cowork 內建有 docx / xlsx / pptx / pdf / schedule</li>
+    <li>知道你不用記指令 — 描述需求 Claude 自動挑 Skill</li>
+  </ul>
+</div>
+
+<div class="page-nav">
+  <a href="A06-claude-md.html">
+    <span class="label">← 上一章</span>
+    <span class="title">Chapter 6 · CLAUDE.md</span>
+  </a>
+  <a href="A08-connector.html" class="next">
+    <span class="label">下一章 →</span>
+    <span class="title">Chapter 8 · Connector</span>
+  </a>
+</div>
+
+</main>
+</div>
+</body>
+</html>
+
+
+
+

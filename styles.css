@@ -302,6 +302,53 @@ td code { font-size: 0.88em; }
   margin-right: 4px;
 }
 
+/* === 可收合區塊 === */
+.collapsible { margin: 12px 0; }
+.collapsible > summary {
+  cursor: pointer;
+  padding: 8px 12px;
+  background: #EBF5FB;
+  border: 1px solid #3498DB;
+  border-radius: 6px;
+  color: #21618C;
+  font-weight: 600;
+  list-style: none;
+  user-select: none;
+}
+.collapsible > summary::-webkit-details-marker { display: none; }
+.collapsible[open] > summary { border-radius: 6px 6px 0 0; }
+.collapsible > summary:hover { background: #D6EAF8; }
+
+/* === Tabs（分單位練習） === */
+.tabs { margin: 12px 0; }
+.tab-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  border-bottom: 2px solid #E67E22;
+}
+.tab-btn {
+  appearance: none;
+  border: 2px solid transparent;
+  border-bottom: none;
+  background: transparent;
+  color: #B9601A;
+  font: inherit;
+  font-weight: 600;
+  padding: 6px 16px;
+  border-radius: 8px 8px 0 0;
+  cursor: pointer;
+  margin-bottom: -2px;
+}
+.tab-btn:hover { background: rgba(230, 126, 34, 0.12); }
+.tab-btn.active {
+  background: #fff;
+  border-color: #E67E22;
+  color: #A0530F;
+}
+.tab-panel { display: none; padding-top: 12px; }
+.tab-panel.active { display: block; }
+
 /* === Screenshot placeholder === */
 .screenshot {
   background: repeating-linear-gradient(

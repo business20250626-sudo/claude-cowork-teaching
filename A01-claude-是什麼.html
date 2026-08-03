@@ -10,44 +10,7 @@
 <body>
 <div class="site">
 
-<aside class="sidebar">
-  <a class="sidebar-brand" href="index.html">
-    Cowork 教學
-    <small>給人資同事的 6 小時旅程</small>
-  </a>
-
-  <div class="sidebar-section">
-    <div class="sidebar-heading">開始</div>
-    <a class="sidebar-link" href="index.html">首頁</a>
-    <a class="sidebar-link" href="序章.html">序章：終點預覽</a>
-  </div>
-
-  <div class="sidebar-section">
-    <div class="sidebar-heading">基本功 · Chapter</div>
-    <a class="sidebar-link active" href="A01-claude-是什麼.html"><span class="num">1</span>Claude 是什麼</a>
-    <a class="sidebar-link" href="A02-安裝設定.html"><span class="num">2</span>安裝設定</a>
-    <a class="sidebar-link" href="A03-prompt-基本功.html"><span class="num">3</span>Prompt 基本功</a>
-    <a class="sidebar-link" href="A04-上下文與檔案.html"><span class="num">4</span>上下文與檔案</a>
-    <a class="sidebar-link" href="A05-claude-md.html"><span class="num">5</span>CLAUDE.md</a>
-    <a class="sidebar-link" href="A06-skills.html"><span class="num">6</span>Skills</a>
-    <a class="sidebar-link" href="A07-connector.html"><span class="num">7</span>Connector</a>
-    <a class="sidebar-link" href="A08-json-設定檔.html"><span class="num">8</span>JSON 設定檔</a>
-    <a class="sidebar-link" href="A09-claude-in-chrome.html"><span class="num">9</span>Claude in Chrome</a>
-    <a class="sidebar-link" href="A10-隱私與不可逆.html"><span class="num">10</span>隱私與不可逆</a>
-    <a class="sidebar-link" href="A11-artifacts.html"><span class="num">11</span>Artifacts</a>
-    <a class="sidebar-link" href="A12-排程.html"><span class="num">12</span>排程</a>
-    <a class="sidebar-link" href="A13-驗證程式.html"><span class="num">13</span>怎麼驗證 Claude 做的事</a>
-  </div>
-
-  <div class="sidebar-section">
-    <div class="sidebar-heading">進階補充</div>
-    <a class="sidebar-link" href="subagent.html">Sub-agent</a>
-  </div>
-  <div class="sidebar-section">
-    <div class="sidebar-heading">回家作業</div>
-    <a class="sidebar-link" href="homework-出缺勤練習.html">出缺勤紀錄練習</a>
-  </div>
-</aside>
+<aside class="sidebar" data-sidebar></aside>
 
 <main class="main">
 
@@ -168,55 +131,12 @@
 
 <hr>
 
-<div class="box box-exercise">
-  <div class="box-title">🛠 小練習：請 Claude 寫一首打油詩</div>
-  <p>這個練習跟出勤完全無關，純粹讓你體驗一下「對 Claude 講話會發生什麼事」。<strong>如果你還沒裝 Claude，先看完這頁就好，Chapter 2 會教你裝。</strong></p>
-
-  <h4>步驟</h4>
-  <ol>
-    <li>打開 Claude Desktop App（Chapter 2 會教安裝）</li>
-    <li>在最下方對話框，把下面這段貼進去：</li>
-  </ol>
-
-  <div class="prompt">
-    <p>幫我寫一首關於人資工作的打油詩，要押韻、四句、稍微幽默一點。<br>
-    主題可以是請假、面試、薪資算錯，或其他人資日常。</p>
-  </div>
-
-  <p>3. 按 Enter 送出，等 Claude 回。預期會看到類似這樣（每次都不一樣）：</p>
-
-  <pre><code>履歷如雪片飛來疊，
-請假單上臉笑開，
-薪資算錯心發抖，
-人資人的命運悲哀。</code></pre>
-
-  <h4>練習目的</h4>
-  <p>讓你感受：</p>
-  <ul>
-    <li>跟 Claude 對話跟跟人聊天一樣，講中文就好</li>
-    <li>同一個 prompt 每次回答都不太一樣 — 不是 bug，AI 本來就有點隨機</li>
-    <li>不滿意可以接著說「改成更幽默一點」、「再寫一首」— 它記得上下文</li>
-  </ul>
-
-  <h4>進階玩玩</h4>
-  <p>試試把 prompt 改得更具體，看回答有沒有變更好：</p>
-
-  <div class="prompt">
-    <p>幫我寫一首關於人資工作的打油詩，要押韻、四句、有點幽默。<br>
-    <strong>主題是：發現面試者履歷造假，但他已經被錄取上工兩個月了。</strong><br>
-    語氣帶點無奈，不要太苦情。</p>
-  </div>
-
-  <p>感覺到差別了嗎？這就是 Chapter 3 要講的「prompt 寫越具體，回答越好」。</p>
-</div>
-
 <div class="box box-check">
   <div class="box-title">✅ 走完 Chapter 1 你要能說</div>
   <ul>
     <li>「Claude 是 Anthropic 做的 AI，跟 ChatGPT 是不同公司不同產品」</li>
     <li>「我們這份教學用的是 Claude Desktop App 的 Cowork 模式」</li>
     <li>「Cowork 模式的特色是能讀寫我電腦的檔案、開瀏覽器、跑程式」</li>
-    <li>「我跟 Claude 對話過一次，看到它怎麼回應」</li>
   </ul>
 </div>
 

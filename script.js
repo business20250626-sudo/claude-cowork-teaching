@@ -56,12 +56,85 @@
     return btn;
   }
 
+  // 側邊欄資料：加章 / 改標題只要動這裡一個地方
+  var CHAPTERS = [
+    ['A01-claude-是什麼.html', 'Claude 是什麼'],
+    ['A02-安裝設定.html', '安裝設定'],
+    ['A03-基礎設定.html', '基礎設定'],
+    ['A04-prompt-基本功.html', 'Prompt 基本功'],
+    ['A05-上下文與檔案.html', '上下文與檔案'],
+    ['A06-claude-md.html', 'CLAUDE.md'],
+    ['A07-skills.html', 'Skills'],
+    ['A08-connector.html', 'Connector'],
+    ['A09-claude-in-chrome.html', 'Claude in Chrome'],
+    ['A10-隱私與不可逆.html', '隱私與不可逆'],
+    ['A11-artifacts.html', 'Artifacts'],
+    ['A12-排程.html', '排程']
+  ];
+
+  function currentFile() {
+    var path = decodeURIComponent(location.pathname);
+    return path.substring(path.lastIndexOf('/') + 1);
+  }
+
+  function link(href, label, num) {
+    var active = href === currentFile() ? ' active' : '';
+    var numHtml = num ? '<span class="num">' + num + '</span>' : '';
+    return '<a class="sidebar-link' + active + '" href="' + href + '">' + numHtml + label + '</a>';
+  }
+
+  function renderSidebar() {
+    var host = document.querySelector('[data-sidebar]');
+    if (!host) return;
+
+    var chapterLinks = CHAPTERS.map(function (c, i) {
+      return link(c[0], c[1], i + 1);
+    }).join('\n    ');
+
+    host.innerHTML = [
+      '<a class="sidebar-brand" href="index.html">Cowork 教學<small>給人資同事的 6 小時旅程</small></a>',
+      '<div class="sidebar-section">',
+      '  <div class="sidebar-heading">開始</div>',
+      '  ' + link('index.html', '首頁'),
+      '  ' + link('序章.html', '序章：終點預覽'),
+      '</div>',
+      '<div class="sidebar-section">',
+      '  <div class="sidebar-heading">基本功 · Chapter</div>',
+      '  ' + chapterLinks,
+      '</div>',
+      '<div class="sidebar-section">',
+      '  <div class="sidebar-heading">進階補充</div>',
+      '  ' + link('subagent.html', 'Sub-agent'),
+      '</div>'
+    ].join('\n');
+  }
+
+  function initTabs() {
+    const groups = document.querySelectorAll('.tabs');
+    groups.forEach(function (group) {
+      const btns = group.querySelectorAll('.tab-btn');
+      const panels = group.querySelectorAll('.tab-panel');
+      btns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const target = btn.getAttribute('data-tab');
+          btns.forEach(function (b) { b.classList.remove('active'); });
+          panels.forEach(function (p) {
+            p.classList.toggle('active', p.getAttribute('data-tab') === target);
+          });
+          btn.classList.add('active');
+        });
+      });
+    });
+  }
+
   function init() {
+    renderSidebar();
     const prompts = document.querySelectorAll('.prompt');
     prompts.forEach(function (p) {
       if (p.querySelector('.copy-btn')) return; // 防止重複加
       p.appendChild(makeCopyButton(p));
     });
+    initTabs();
   }
 
   if (document.readyState === 'loading') {

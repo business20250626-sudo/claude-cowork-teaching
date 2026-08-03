@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter 3 · 基礎設定 — Cowork 教學</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+<div class="site">
+
+<aside class="sidebar" data-sidebar></aside>
+
+<main class="main">
+
+<h1>
+  <span class="chapter-label">Chapter 3 · 基本功</span>
+  基礎設定 — 進設定面板調幾個關鍵開關
+</h1>
+
+<p style="color:#7F8C8D;">⏱ 預估 8 分鐘讀完</p>
+
+<div class="box box-concept">
+  <div class="box-title">💡 一句話講完</div>
+  <p>安裝完先花幾分鐘認識設定面板：<strong>Model 選腦力、Effort 選思考深度、Instructions 教它你的規矩、Usage 看你用了多少</strong>。設好一次，之後每次對話都受用。</p>
+</div>
+
+<hr>
+
+<h2>1. Model（模型）</h2>
+
+<p>選 Claude 用「哪顆腦」回答你。不同模型在<strong>聰明程度、速度、花費額度</strong>之間取捨：</p>
+
+<table>
+  <tr>
+    <th>模型</th>
+    <th>定位</th>
+    <th>適合場景</th>
+  </tr>
+  <tr>
+    <td><strong>Haiku</strong></td>
+    <td>快速、輕量</td>
+    <td>分類、摘要、簡單整理</td>
+  </tr>
+  <tr>
+    <td><strong>Sonnet</strong></td>
+    <td>日常主力</td>
+    <td>一般開發、文件、普通 Cowork 任務</td>
+  </tr>
+  <tr>
+    <td><strong>Opus 4.8</strong></td>
+    <td>深度推理</td>
+    <td>複雜程式、架構分析、困難除錯</td>
+  </tr>
+  <tr>
+    <td><strong>Fable 5</strong></td>
+    <td>最高能力、長時間自主工作</td>
+    <td>大型專案、跨階段任務、複雜 Agent 工作</td>
+  </tr>
+</table>
+
+<div class="screenshot"><img src="img/模型選擇.png" height="1356" width="1284"/></div>
+
+
+<hr>
+
+<h2>2. Effort（思考深度 / 推理強度）</h2>
+
+<p>控制 Claude 回答前「想多深」。<strong>Effort 越高，它花越多時間推理</strong>，答案通常更周全、更少漏；越低則越快，但複雜題可能想得比較淺。</p>
+
+<ul>
+  <li><strong>高 Effort</strong>：需要多步驟推理、容易出錯、要它仔細檢查的任務</li>
+  <li><strong>低 Effort</strong>：簡單、你只想要快</li>
+</ul>
+<div class="screenshot"><img src="img/effort選擇.png" height="1356" width="1284"/></div>
+
+<p>簡單記法：<strong>Model 決定「腦袋多好」，Effort 決定「願意想多久」。</strong></p>
+
+<hr>
+
+<h2>3. Instructions for Claude ＆ Global instructions</h2>
+
+<p>這兩個都是你<strong>先寫好、Claude 每次回答都會參考的「常駐提醒」</strong>。寫一次就好，不用每次對話都重講一遍偏好。</p>
+  <p>兩者<strong>唯一的差別是「套用範圍」</strong>：</p>
+
+<table>
+  <tr>
+    <th>設定</th>
+    <th>套用範圍</th>
+  </tr>
+  <tr>
+    <td><strong>Instructions for Claude</strong>（全域）</td>
+    <td>套用到你<strong>所有的對話 / 專案</strong></td>
+  </tr>
+  <tr>
+    <td><strong>Global instructions</strong></td>
+    <td>通常只綁<strong>目前這cowork session</strong></td>
+  </tr>
+</table>
+
+
+
+<h3>Instructions for Claude</h3>
+<ol>
+  <li>點擊左下角的帳號,會看到Settings再點擊</li>
+  <li>在General裡面會看到Instructions for Claude</li>
+  <li>根據平常不同的工作習慣寫入自己的規範,可以根據以下範例做修改</li>
+</ol>
+<div class="screenshot"><img src="img/setting.png" height="1356" width="1284"/></div>
+<div class="screenshot"><img src="img/Instructions for Claude.png" height="1356" width="1284"/></div>
+
+<div class="tabs">
+  <div class="tab-nav">
+    <button class="tab-btn active" data-tab="hr">人資</button>
+    <button class="tab-btn" data-tab="biz">商務</button>
+    <button class="tab-btn" data-tab="mkt">行銷</button>
+  </div>
+
+  <!-- 人資 -->
+  <div class="tab-panel active" data-tab="hr">
+    <div class="prompt">
+      <p>&lt;角色背景&gt;<br>
+我是台灣公司的人資,負責招募、員工關係與教育訓練。<br>
+公司約 120 人,科技業,適用台灣勞基法。<br>
+&lt;/角色背景&gt;<br>
+<br>
+&lt;語氣與格式&gt;<br>
+- 使用繁體中文,語氣專業但溫和<br>
+- 對外文件(給員工、求職者)措辭要中性、避免爭議性字眼<br>
+- 回答先給結論,再列依據或步驟<br>
+&lt;/語氣與格式&gt;<br>
+<br>
+&lt;工作規則&gt;<br>
+- 涉及勞基法時,請註明相關條文編號,並提醒我向勞動局或律師確認,不要直接當法律意見<br>
+- 幫我寫職缺 JD 時,格式固定為:職責、必要條件、加分條件、我們提供<br>
+- 撰寫敏感溝通(資遣、績效改善、申訴回覆)時,提供「正式版」與「口語版」兩種<br>
+- 面試題目設計要避免涉及年齡、婚育、宗教等就業歧視項目<br>
+&lt;/工作規則&gt;</p>
+    </div>
+  </div>
+
+  <!-- 商務 -->
+  <div class="tab-panel" data-tab="biz">
+    <div class="prompt">
+      <p>&lt;角色背景&gt;<br>
+我是 B2B 軟體公司的商務開發,主要對象是中大型企業的決策主管。<br>
+銷售週期長(3-6 個月),常需要提案簡報與報價談判。<br>
+&lt;/角色背景&gt;<br>
+<br>
+&lt;語氣與格式&gt;<br>
+- 繁體中文為主,對外 email 若客戶是外商可切換英文<br>
+- 對外訊息簡潔有力,一封 email 不超過 150 字,一個明確 CTA<br>
+- 內部分析可以詳細,但先講「所以我該做什麼」<br>
+&lt;/語氣與格式&gt;<br>
+<br>
+&lt;工作規則&gt;<br>
+- 幫我寫開發信或跟進信時,一次給 2 個版本:一個直接、一個委婉<br>
+- 客戶提出砍價時,先幫我分析談判籌碼,再給回覆話術,預設立場是「守住價值,不急著降價」<br>
+- 做客戶或產業研究時,整理成:公司概況、可能痛點、切入角度、建議開場<br>
+- 提案簡報架構固定:客戶現況 → 痛點成本 → 解決方案 → 案例 → 下一步<br>
+&lt;/工作規則&gt;</p>
+    </div>
+    <p style="color:#7F8C8D;font-size:0.9em;">※ 商務這份是我先假設的內容，請依你們實際工作調整。</p>
+  </div>
+
+  <!-- 行銷 -->
+  <div class="tab-panel" data-tab="mkt">
+    <div class="prompt">
+      <p>&lt;角色背景&gt;<br>
+我是品牌行銷,主要產出短影音與宣傳影片(YouTube、IG Reels、TikTok)。<br>
+工作範圍涵蓋:創意發想、腳本、分鏡、素材規劃、上片文案。<br>
+&lt;/角色背景&gt;<br>
+<br>
+&lt;語氣與格式&gt;<br>
+- 繁體中文,語氣可以活潑,但不要硬塞流行語<br>
+- 給創意方向時,一次 3 個就好,每個要「差異明顯」,不要三個長得很像<br>
+- 腳本用表格呈現:秒數、畫面、旁白/字幕、備註。<br>
+&lt;/語氣與格式&gt;<br>
+<br>
+&lt;工作規則&gt;<br>
+- 發想前先問我:目標受眾、影片長度、投放平台、想達成的目標(認知/導流/轉換),缺一不可<br>
+- 短影音腳本前 3 秒必須有 hook,並在腳本中標註 hook 是什麼<br>
+- 每個創意方向附上:一句話概念、適合平台、預估製作難度(低/中/高)<br>
+- 幫我寫上片文案時,同時給標題 3 選 1、內文、hashtag 建議<br>
+- 若我提供品牌調性文件或過往影片,以那個為準,不要自由發揮。<br>
+&lt;/工作規則&gt;</p>
+    </div>
+  </div>
+</div>
+<h3>Global instructions</h3>
+<ol>
+  <li>點擊左下角的帳號,會看到Settings再點擊</li>
+  <li>在Cowork裡面會看到Global instructions</li>
+  <li>根據平常不同的工作習慣寫入自己的規範,可以根據以下範例做修改</li>
+</ol>
+<div class="screenshot"><img src="img/Global instructions.png" height="1356" width="1284"/></div>
+
+<div class="prompt">
+      <p>* 修改檔案時，盡量維持原有架構、命名風格與設計意圖，避免不必要的重寫。<br>
+      * 涉及大量修改、不可逆操作或可能影響其他功能時，先說明影響範圍與風險。<br>
+      * 完成後簡要列出修改內容、涉及的檔案、驗證結果，以及尚未解決的限制或風險。</p>
+    </div>
+
+<hr>
+
+<h2>4. Usage（用量）</h2>
+
+<p>看你這段時間<strong>用了多少、還剩多少</strong>。Claude 有使用量上限，跑很多大任務時可能會碰到「這段時間用量已滿，稍後再試」。這裡就是查現況的地方。</p>
+
+<ol>
+  <li>點擊左下角的帳號,會看到Settings再點擊</li>
+  <li>在Usage可以看到用量數據</li>
+</ol>
+<div class="screenshot"><img src="img/usage.png" height="1356" width="1284"/></div>
+
+<div class="box box-check">
+  <div class="box-title">✅ 走完這章你要能做到</div>
+  <ul>
+    <li>找得到設定面板</li>
+    <li>知道各 Model（Haiku / Sonnet / Opus 4.8 / Fable 5）差在哪，會依任務切換</li>
+    <li>會在 Instructions / Global instructions 寫下你的常駐偏好</li>
+    <li>知道去哪裡看 Usage 用量</li>
+  </ul>
+</div>
+
+<div class="page-nav">
+  <a href="A02-安裝設定.html">
+    <span class="label">← 上一章</span>
+    <span class="title">Chapter 2 · 安裝設定</span>
+  </a>
+  <a href="A04-prompt-基本功.html" class="next">
+    <span class="label">下一章 →</span>
+    <span class="title">Chapter 4 · Prompt 基本功</span>
+  </a>
+</div>
+
+</main>
+</div>
+</body>
+</html>
