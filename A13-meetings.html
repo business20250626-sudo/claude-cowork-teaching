@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter 13 · Claude Meetings — Cowork 教學</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+<div class="site">
+
+<aside class="sidebar" data-sidebar></aside>
+
+<main class="main">
+
+<h1>
+  <span class="chapter-label">Chapter 13 · 基本功</span>
+  Claude Meetings — 讓 Claude 一起進會議
+</h1>
+
+<p style="color:#7F8C8D;">⏱ 預估 6 分鐘讀完，加上小練習共 20 分鐘</p>
+
+<div class="box box-concept">
+  <div class="box-title">💡 一句話講完</div>
+  <p>Claude Meetings = 把 Claude 加進 <strong>Google Meet</strong> 會議，它會以<strong>參與者</strong>身分出現。開會時，它會做筆記、回答問題，還能即時做出文件、白板或簡報。會後，claude.ai 會留下一頁會議紀錄，內容有摘要、決議、待辦和逐字稿。</p>
+</div>
+
+<h2>Meetings 功能有哪些功用</h2>
+
+<table>
+  <tr>
+    <th>功用</th>
+    <th>說明</th>
+  </tr>
+   <tr>
+    <td><strong>查詢會議時間</strong></td>
+    <td>連結自己與同事間的 Google Calendar 方便查詢會議時間。</td>
+  </tr>
+  <tr>
+    <td><strong>自動做會議筆記</strong></td>
+    <td>Claude 以參與者身分進入會議，會中持續記錄重點，不需要專人當記錄。</td>
+  </tr>
+  <tr>
+    <td><strong>會中即時問答</strong></td>
+    <td>在 Meet 聊天室直接問 Claude，例如「剛剛決定的期限是哪天？」，它會依會議內容回答。</td>
+  </tr>
+  <tr>
+    <td><strong>當場做出文件、白板、簡報</strong></td>
+    <td>大家討論時，Claude 可以同步把內容畫成白板，或寫成文件、做成簡報，與會者都看得到它正在做。</td>
+  </tr>
+  <tr>
+    <td><strong>使用你連好的工具</strong></td>
+    <td>如果組織允許，Claude 在會議中可以使用成員已連接的 connector，例如查 Google Drive 的檔案。</td>
+  </tr>
+  <tr>
+    <td><strong>會後自動整理</strong></td>
+    <td>每場會議會有一頁會議頁面，內容包括摘要、決議、待辦事項和逐字稿。分享螢幕的內容會留下文字描述。</td>
+  </tr>
+  <tr>
+    <td><strong>事後查詢過去的會議</strong></td>
+    <td>在一般對話裡直接問 Claude，例如「上週二那場會決定了什麼？」，它會從你有權限看的會議找答案。</td>
+  </tr>
+</table>
+
+<hr>
+
+<div class="box box-exercise">
+  <div class="box-title">🛠 小練習：讓 Claude 參加一場會議</div>
+  <p>找一位同事，開一場內部測試會議。從把 Claude 加進會議，到在會議中跟它互動。</p>
+
+  <h4>步驟</h4>
+  <ol>
+    <li>打開 Claude，點左側選單的 <strong>Meetings</strong>（或直接打開 <code>claude.ai/meetings</code>）</li>
+    <li>第一次使用時，用 Connector <strong>連接 Google Calendar</strong>，連好後就會看到你的行事曆</li>
+    <li>透過文字查詢或建立會議
+      <div class="screenshot"><img src="img/建立、查詢會議.png"/></div>
+    </li>
+    <li>在行事曆上點剛剛建的會議，按 <strong>Join with Claude</strong>就可以把Claude加入會議，按 <strong>Open meeting page</strong>會跳到會議頁面
+    <div class="screenshot"><img src="img/join_claude.png"/></div></li>
+    <li>會議頁面會顯示文字聊天內容及語音對話文字記錄
+    <div class="screenshot"><img src="img/對話紀錄.png"/></div></li>
+    <li>時間到了進入 Meet。如果右上角出現「有訪客正在等候」，由主持人核准 Claude 進來</li>
+  </ol>
+
+  <h4>動手試試看</h4>
+  <ul style="list-style:none; margin-left:0;">
+    <li>🗣 跟同事隨便聊幾件事，刻意講出一兩個待辦，例如「Agent開發流程的使用情況」</li>
+    <li>🎤 直接語音呼叫 Claude 幫我查詢 ClickUp 試用 agent 開發流程的同仁有哪幾位</li>
+    <li>💬 文字對話框呼叫 Claude 回顧前10分鐘對話重點</li>
+  </ul>
+</div>
+
+<div class="box box-concept">
+  <div class="box-title">📌 補充提醒</div>
+  <h4>讓 Claude 每場都自動加入（Auto-join）</h4>
+  <ol>
+    <li>點左下角你的名字，打開 <strong>Settings</strong></li>
+    <li>進到 <strong>Capabilities → Meetings → Auto-join</strong>（有些畫面會顯示成 <strong>Features</strong>，以你看到的為準）</li>
+    <li>選「所有會議」，或「一對一會議以外的所有會議」</li>
+  </ol>
+  <p>這個設定只能自己開，owner 不能幫你開。開之前，先確認你的會議都適合讓 Claude 記錄。</p>
+
+  <h4>暫停記錄或請 Claude 離開</h4>
+  <ul>
+    <li>在會議中跟 Claude 說「停止聆聽」，它就會暫停記錄。要恢復，請到會議頁面操作</li>
+    <li>想讓 Claude 離開會議，可以從會議頁面把它移出</li>
+  </ul>
+</div>
+
+
+<div class="box box-check">
+  <div class="box-title">✅ 走完 Chapter 13 你要能...</div>
+  <ul>
+    <li>說出 Meetings 的主要功用：會中筆記與問答、當場做文件或白板、會後摘要與待辦</li>
+    <li>在 Meetings 頁面把 Claude 加進一場會議，也知道去哪裡開 Auto-join</li>
+    <li>會後找到會議頁面，看到摘要、待辦和逐字稿</li>
+  </ul>
+</div>
+
+<div class="page-nav">
+  <a href="A12-排程.html">
+    <span class="label">← 上一章</span>
+    <span class="title">Chapter 12 · 排程</span>
+  </a>
+</div>
+
+</main>
+</div>
+</body>
+</html>

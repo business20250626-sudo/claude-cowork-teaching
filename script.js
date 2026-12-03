@@ -69,7 +69,8 @@
     ['A09-claude-in-chrome.html', 'Claude in Chrome'],
     ['A10-隱私與不可逆.html', '隱私與不可逆'],
     ['A11-artifacts.html', 'Artifacts'],
-    ['A12-排程.html', '排程']
+    ['A12-排程.html', '排程'],
+    ['A13-meetings.html', 'Claude Meetings']
   ];
 
   function currentFile() {
