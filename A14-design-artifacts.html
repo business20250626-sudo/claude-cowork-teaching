@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter 14 · Design 與 Artifacts — Cowork 教學</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+<div class="site">
+
+<aside class="sidebar" data-sidebar></aside>
+
+<main class="main">
+
+<h1>
+  <span class="chapter-label">Chapter 14 · 基本功</span>
+  Design 與 Artifacts — 要做的東西該選哪一個
+</h1>
+
+<p style="color:#7F8C8D;">⏱ 預估 6 分鐘讀完，加上小練習共 25 分鐘</p>
+
+<div class="box box-concept">
+  <div class="box-title">💡 一句話講完</div>
+  <p>Design 分頁是 Artifacts 的「<strong>視覺類子集</strong>」，再加上兩個只有做設計才需要的東西（設計系統、接程式碼）。Docs、Sheets、Data 是文字和數字類，所以不出現在 Design 分頁。</p>
+</div>
+
+<h2>兩邊都有（同一個東西，只是入口放兩處）</h2>
+
+<table>
+  <tr>
+    <th>功能</th>
+    <th>適用場景</th>
+  </tr>
+  <tr>
+    <td><strong>Slides</strong></td>
+    <td>要上台講或要傳給別人翻閱的簡報：提案、月會報告、pitch deck</td>
+  </tr>
+  <tr>
+    <td><strong>Design</strong></td>
+    <td>成品本身就是視覺：app 畫面 mockup、landing page、海報、單頁文宣、可點擊的 prototype</td>
+  </tr>
+  <tr>
+    <td><strong>Whiteboard</strong>（Beta）</td>
+    <td>需要搬動方塊和箭頭來思考的東西：流程圖、架構草圖、腦力激盪、retro</td>
+  </tr>
+  <tr>
+    <td><strong>Motion</strong>（Beta）</td>
+    <td>用來快速展示：產品解說、宣傳短片、動態示意</td>
+  </tr>
+</table>
+
+<h2>只在 Design 分頁</h2>
+
+
+<table>
+  <tr>
+    <th>功能</th>
+    <th>適用場景</th>
+  </tr>
+  <tr>
+    <td><strong>Design System</strong></td>
+    <td>把品牌規格存成一份可重複套用的設定。內容是顏色、字體、元件和版面規則，之後新做的設計和簡報都會自動套用。做一次，長期受益</td>
+  </tr>
+  <tr>
+    <td><strong>Design in codebase</strong></td>
+    <td>從既有產品的程式碼（repo）出發做設計：直接用產品裡真正的元件（components）和顏色、字體等設定（tokens）來組畫面。點下去會<strong>打開 Claude Code</strong> 讀程式碼，適合替現有產品加功能，一般同事通常用不到</td>
+  </tr>
+</table>
+
+
+<h2>只在 Artifacts 分頁</h2>
+
+
+<table>
+  <tr>
+    <th>功能</th>
+    <th>適用場景</th>
+  </tr>
+  <tr>
+    <td><strong>Docs</strong></td>
+    <td>要留存、分享、多人留言的文字：報告、企劃、PRD、SOP、會議紀錄</td>
+  </tr>
+  <tr>
+    <td><strong>Sheets</strong>（Beta）</td>
+    <td>要填寫、排序、計算的表格：預算表、追蹤表、名單、含公式的模型</td>
+  </tr>
+  <tr>
+    <td><strong>Data</strong></td>
+    <td>以圖表和數字為主的頁面：KPI 儀表板、營運數據分析</td>
+  </tr>
+  <tr>
+    <td><strong>＋</strong></td>
+    <td>上面都不合用時的自訂頁面：計算機、表單、小工具、互動式說明</td>
+  </tr>
+</table>
+
+<div class="box box-warning">
+  <div class="box-title">⚠️ 容易選錯的三組</div>
+  <ul>
+    <li><strong>Design 與 Slides</strong>：會一頁一頁講的用 Slides，一張圖或一組畫面用 Design。</li>
+    <li><strong>Sheets 與 Data</strong>：人要往裡面填資料的用 Sheets，只是看數字變化的用 Data。</li>
+    <li><strong>Whiteboard 與 Design</strong>：還在想、會一直搬來搬去的用 Whiteboard，要定稿給人看的用 Design。</li>
+    <li><strong>Design System與 Design in codebase</strong>：非工程師與工程師的差異,有程式碼的就可以使用Design in codebase</li>
+
+  </ul>
+</div>
+
+<hr>
+
+<div class="box box-exercise">
+  <div class="box-title">🛠 小練習：建立一套部門的 Design System</div>
+  <p>把部門對外文件的風格存成一套 Design System，之後做簡報就不用每次重講顏色和字體。</p>
+  <p>💡 <strong>小技巧</strong>：直接叫 Claude「做得好看一點」，成品常常很陽春。先給它<strong>看過覺得不錯的範例</strong>，讓它快速抓到方向，再慢慢微調，效果會好很多。</p>
+
+  <h4>步驟</h4>
+  <ol>
+    <li>先準備素材：公司 logo、品牌色碼、常用字體，再加上一兩份<strong>你覺得好看的簡報或文宣截圖</strong></li>
+    <li>打開 Claude，進到 <strong>Design</strong> 分頁，點 <strong>Design System</strong></li>
+    <li>把素材上傳，在對話框貼這段：</li>
+  </ol>
+
+  <div class="prompt">
+    <p>幫我建立一套部門用的 Design System。<br>
+    - 主色、logo、字體請照我上傳的素材<br>
+    - 整體風格參考我上傳的範例截圖<br>
+    - 需要包含：色票、標題與內文字體、按鈕和卡片的樣式、簡報封面和內頁的版面規則</p>
+    <p>做好之後，列出你訂了哪些規則，讓我確認。</p>
+  </div>
+
+  <ol start="4">
+    <li>看 Claude 列出的規則，不對的地方直接講，例如「主色再深一點」、「內文字體改成思源黑體」</li>
+    <li>確認沒問題後，到 <strong>Slides</strong> 做一份 3 頁的「部門季報」簡報，套用剛建好的 Design System</li>
+  </ol>
+</div>
+
+<div class="box box-concept">
+  <div class="box-title">📌 補充提醒：先不用想太多</div>
+  <p>你可能會覺得這些功能有點重複：Slides、Design 兩個分頁都有，做出來的東西最後也都放在 Artifacts。這不是你理解錯了，目前的分法確實有點零散。</p>
+  <ul>
+    <li><strong>不用硬記每個功能放在哪個分頁</strong>，記得「要做什麼」就好。不確定的話，直接跟 Claude 說你要做的東西，它會幫你選</li>
+    <li>這些功能大多還在 Beta，介面和分法之後很可能會再整合或調整，<strong>以你當下看到的畫面為準</strong></li>
+  </ul>
+</div>
+
+<div class="box box-check">
+  <div class="box-title">✅ 走完 Chapter 14 你要能...</div>
+  <ul>
+    <li>說出 Design 分頁和 Artifacts 分頁的差別：Design 是視覺類，Artifacts 多了文字和數字類</li>
+    <li>知道 Slides、Design、Whiteboard、Motion 兩邊都找得到</li>
+    <li>分得清 Design 與 Slides、Sheets 與 Data、Whiteboard 與 Design 什麼時候用哪個</li>
+    <li>建立一套 Design System，並套用到簡報上</li>
+  </ul>
+</div>
+
+<div class="page-nav">
+  <a href="A13-meetings.html">
+    <span class="label">← 上一章</span>
+    <span class="title">Chapter 13 · Claude Meetings</span>
+  </a>
+</div>
+
+</main>
+</div>
+</body>
+</html>

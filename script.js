@@ -70,7 +70,8 @@
     ['A10-隱私與不可逆.html', '隱私與不可逆'],
     ['A11-artifacts.html', 'Artifacts'],
     ['A12-排程.html', '排程'],
-    ['A13-meetings.html', 'Claude Meetings']
+    ['A13-meetings.html', 'Claude Meetings'],
+    ['A14-design-artifacts.html', 'Design 與 Artifacts']
   ];
 
   function currentFile() {
